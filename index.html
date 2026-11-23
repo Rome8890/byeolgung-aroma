@@ -1057,6 +1057,139 @@
       border-top: 1px solid var(--line);
     }
 
+    /* 한 장 리딩 개인화 입력 모달 (#profile-modal) */
+    .profile-dialog {
+      max-width: 480px;
+      text-align: left;
+    }
+
+    .profile-dialog h2 {
+      font-size: 24px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .profile-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 22px;
+    }
+
+    .profile-field {
+      margin-bottom: 16px;
+    }
+
+    .profile-field label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 7px;
+      font-weight: 500;
+    }
+
+    .profile-field input,
+    .profile-field select {
+      width: 100%;
+      padding: 13px 14px;
+      background: rgba(18, 8, 26, 0.55);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--text);
+      font: 14px/1.4 var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+      color-scheme: dark;
+    }
+
+    .profile-field input:focus,
+    .profile-field select:focus {
+      border-color: var(--gold);
+    }
+
+    .profile-privacy-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 18px 0 18px;
+    }
+
+    .profile-privacy-note button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      font: inherit;
+      margin-left: 4px;
+    }
+
+    .profile-skip-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--muted);
+      font: 13px var(--font-sans);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .profile-skip-btn:hover {
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    /* 결과 모달 내 세 장 리딩 업셀 박스 */
+    .upsell-box {
+      padding: 24px 22px;
+      margin: 20px 0;
+      border-radius: 10px;
+      background: rgba(45, 22, 56, 0.65);
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .upsell-box h3 {
+      font-size: 20px;
+      margin: 6px 0 10px;
+      color: var(--text);
+    }
+
+    .upsell-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    .upsell-box .upsell-btn {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(24, 10, 32, 0.45);
+      border: 1px solid rgba(240, 211, 156, 0.45);
+      border-radius: 6px;
+      color: var(--text);
+      font: 500 14px var(--font-sans);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .upsell-box .upsell-btn:hover {
+      background: rgba(240, 211, 156, 0.12);
+      border-color: var(--gold);
+    }
+
+    .result-personal-line {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
     /* 카드 셔플 애니메이션 */
     .shuffle {
       animation: sh 0.65s infinite;
@@ -1403,18 +1536,6 @@
           </button>
         </div>
 
-        <div class="panel-head">
-          <h2>어떤 마음으로 오셨나요?</h2>
-          <span class="step">01 — CHOOSE & DRAW</span>
-        </div>
-
-        <div class="topics" id="topics">
-          <button class="chip active">오늘의 마음</button>
-          <button class="chip">사랑 · 관계</button>
-          <button class="chip">일 · 성장</button>
-          <button class="chip">돈 · 생활</button>
-        </div>
-
         <input class="question" id="question" maxlength="150" placeholder="떠오르는 고민을 적어보세요. 비워두셔도 좋아요." aria-label="나의 고민">
 
         <div class="draw-row">
@@ -1531,6 +1652,56 @@
       <br>© 2026 별궁시아 (Byeolgung Sia). All rights reserved.
     </div>
   </footer>
+
+  <!-- [DIALOG 0] 한 장 리딩 개인화 입력 모달 -->
+  <dialog id="profile-modal" class="profile-dialog" aria-labelledby="profile-title">
+    <button class="close" id="profile-close" aria-label="닫기">×</button>
+    <h2 id="profile-title">어떻게 불러드릴까요?</h2>
+    <p class="profile-desc">원하는 항목만 입력해 주세요. 입력한 내용은 이번 리딩에만 쓰이고 서버로 전송하거나 마음 기록에 저장하지 않아요.</p>
+
+    <div class="profile-field">
+      <label for="profile-name">이름만 또는 별명 · 선택</label>
+      <input type="text" id="profile-name" maxlength="20" placeholder="예: 애령 (성 빼고)">
+    </div>
+
+    <div class="profile-field">
+      <label for="profile-birth">생년월일 · 선택</label>
+      <input type="date" id="profile-birth" min="1930-01-01" max="2025-12-31">
+    </div>
+
+    <div class="profile-field">
+      <label for="profile-region">거주지 · 선택</label>
+      <select id="profile-region">
+        <option value="">시·도 선택</option>
+        <option value="서울">서울</option>
+        <option value="부산">부산</option>
+        <option value="대구">대구</option>
+        <option value="인천">인천</option>
+        <option value="광주">광주</option>
+        <option value="대전">대전</option>
+        <option value="울산">울산</option>
+        <option value="세종">세종</option>
+        <option value="경기">경기</option>
+        <option value="강원">강원</option>
+        <option value="충북">충북</option>
+        <option value="충남">충남</option>
+        <option value="전북">전북</option>
+        <option value="전남">전남</option>
+        <option value="경북">경북</option>
+        <option value="경남">경남</option>
+        <option value="제주">제주</option>
+        <option value="해외">해외</option>
+      </select>
+    </div>
+
+    <p class="profile-privacy-note">
+      상세 주소는 적지 마세요.
+      <button type="button" id="profile-privacy-link">개인정보 처리방침</button>
+    </p>
+
+    <button type="button" class="primary" id="profile-draw-btn" style="width:100%; padding:14px 18px; font-size:15px;">카드 뽑기 ↗</button>
+    <button type="button" class="profile-skip-btn" id="profile-skip-btn">입력 없이 바로 뽑기</button>
+  </dialog>
 
   <!-- [DIALOG 1] 카드 결과 다이얼로그 -->
   <dialog id="result">
@@ -1706,24 +1877,31 @@
       showView('home');
     };
 
-    // 3. 주제 칩 선택
-    $('#topics').onclick = e => {
-      if (!e.target.matches('button')) return;
-      document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      topic = e.target.textContent;
-    };
+    // 3. 한 장 리딩 1회성 개인화 프로필 (저장/전송하지 않고 이번 리딩에만 사용)
+    let currentProfile = { name: '', birth: '', region: '' };
 
-    const advice = {
-      '오늘의 마음': '오늘은 결론보다 마음을 관찰하는 시간을 가져보세요.',
-      '사랑 · 관계': '상대의 속마음을 단정하기보다, 내가 느끼는 마음과 바라는 것을 부드럽게 전해보세요.',
-      '일 · 성장': '이 카드의 메시지를 오늘 할 수 있는 작은 행동 하나로 바꿔보세요.',
-      '돈 · 생활': '돈과 생활의 선택은 실제 예산과 조건을 확인하며 차분히 돌아보세요.'
-    };
+    function getBirthNote(birthStr) {
+      if (!birthStr) return '';
+      const year = parseInt(birthStr.slice(0, 4), 10);
+      if (Number.isNaN(year)) return '';
+      const age = new Date().getFullYear() - year;
+      if (age < 20) return '요즘 새로 배우거나 해보고 싶은 일에도 이 이야기를 떠올려 봐요.';
+      if (age < 30) return '요즘 새로 배우거나 해보고 싶은 일에도 이 이야기를 떠올려 봐요.';
+      if (age < 40) return '일과 나만의 속도 사이에서 숨을 고를 때 이 이야기를 떠올려 봐요.';
+      if (age < 50) return '지켜야 할 것들 사이에서 내 마음을 챙길 때 이 이야기를 떠올려 봐요.';
+      return '지금까지 쌓아온 나의 경험을 믿고 오늘의 하루에 이 이야기를 떠올려 봐요.';
+    }
 
     // 4. 카드 결과 모달 열기
     function openCard(c, drawn = false) {
       current = c;
+      const pName = drawn ? currentProfile.name : '';
+      const pBirthNote = drawn ? getBirthNote(currentProfile.birth) : '';
+      const pRegion = drawn ? currentProfile.region : '';
+      const leadMessage = pName
+        ? `<strong style="color:var(--gold)">${esc(pName)}님,</strong> ${c.text}`
+        : c.text;
+
       $('#result-content').innerHTML = `
         <div class="result-head">
           <span class="eyebrow">${String(c.id).padStart(2, '0')} · ${esc(c.title)}</span>
@@ -1733,9 +1911,10 @@
         </div>
         ${drawn && currentQuestion ? `<p class="muted" style="text-align:center;margin:12px 0">“${esc(currentQuestion)}”</p>` : ''}
         <div class="result-box">
-          <h3>신화가 건네는 메시지</h3>
-          <p>${c.text}</p>
-          ${drawn ? `<p class="muted" style="margin-top:8px">${topic} · ${advice[topic]}</p>` : ''}
+          <h3>오늘의 마음</h3>
+          <p>${leadMessage}</p>
+          ${pBirthNote ? `<p class="result-personal-line">${esc(pBirthNote)}</p>` : ''}
+          ${pRegion ? `<p class="result-personal-line">${esc(pRegion)}에서 보내는 하루 중 이 이야기를 잠깐 떠올려볼 만한 순간이 있나요?</p>` : ''}
           <h3>나의 기원</h3>
           <p class="wish">${c.wish}</p>
         </div>
@@ -1744,20 +1923,31 @@
           <h3>${c.oil}</h3>
           <p>${c.scent}. 향의 이미지를 떠올리며 잠시 쉬어가세요.</p>
         </div>
+        <div class="upsell-box">
+          <span class="eyebrow">세 장 리딩 · 1회 9,900원</span>
+          <h3>오늘의 카드가 마음에 남았나요?</h3>
+          <p>한 가지 고민을 조금 더 들여다보고 싶다면 세 장 리딩에서 현재 상황, 막히는 이유, 다음에 해볼 일을 차례로 살펴볼 수 있어요.</p>
+          <button type="button" class="upsell-btn" id="result-go-three">세 장 리딩 안내 보기 ↗</button>
+        </div>
         <div class="purchase-box">
           <span class="eyebrow">이야기에서 향기로</span>
-          <h3>오늘의 향, 향담으로 간직해보세요.</h3>
-          <p>${c.name} 카드와 연결된 <strong>${c.oil}</strong>.<br>향담의 구매 가능한 구성은 스마트스토어에서 확인해주세요.</p>
+          <h3>오늘의 마음을 작은 복주머니에 담아봐요</h3>
+          <p>오늘 만난 <strong>${c.oil}</strong>의 이야기가 마음에 남았다면, 별궁시아의 핸드메이드 아로마 키링 <strong>향담</strong>을 만나보세요. 가방이나 열쇠에 달아 오늘 카드가 건넨 말을 떠올릴 수 있어요.</p>
           <a class="primary buy-link" href="https://m.smartstore.naver.com/sia13" target="_blank" rel="noopener">향담 구매하러 가기 ↗</a>
           <a class="secondary buy-link" href="https://pf.kakao.com/_pQxgMX" target="_blank" rel="noopener">${c.oil} 향 제작 문의 ↗</a>
           <button class="copy-inquiry" id="result-copy-message">카드·향 문의 문구 복사</button>
           <div id="result-copy-status" class="purchase-status" role="status"></div>
           <p class="notice">연결된 향의 제작 가능 여부와 가격은 문의 후 확인해주세요.</p>
         </div>
-        <p class="notice">별궁시아 원본 카드와 미니설명서를 바탕으로 구성했습니다. 신화·타로·향의 연결은 별궁시아의 창작 설정입니다.</p>
+        <p class="notice">별궁시아 원본 카드와 주제별 리딩을 바탕으로 구성했습니다. 신화·타로·향의 연결은 별궁시아의 창작 설정입니다.</p>
       `;
 
       $('#result-copy-message').onclick = () => copyInquiry('#result-copy-status');
+      $('#result-go-three').onclick = () => {
+        $('#result').close();
+        setReadingMode('three');
+        openCheckout();
+      };
       $('#save-area').hidden = !drawn;
       $('#note').value = '';
       $('#save-status').textContent = '';
@@ -1765,12 +1955,19 @@
       $('#result').showModal();
     }
 
-    // 5. 카드 뽑기 인터랙션
-    function triggerDraw() {
-      if (readingMode === 'three') {
-        openCheckout();
-        return;
-      }
+    // 5. 카드 뽑기 인터랙션 (무료 한 장 리딩 시 개인화 모달 -> 셔플 -> 결과)
+    const profileModal = $('#profile-modal');
+
+    function executeOneCardDraw(useProfile = true) {
+      if (profileModal && profileModal.open) profileModal.close();
+      currentProfile = useProfile
+        ? {
+            name: $('#profile-name').value.trim(),
+            birth: $('#profile-birth').value,
+            region: $('#profile-region').value
+          }
+        : { name: '', birth: '', region: '' };
+
       const b = $('#draw');
       b.disabled = true;
       b.textContent = '나를 위한 이야기를 고르는 중…';
@@ -1788,11 +1985,38 @@
       }, 800);
     }
 
+    function triggerDraw() {
+      if (readingMode === 'three') {
+        openCheckout();
+        return;
+      }
+      if (profileModal) {
+        profileModal.showModal();
+      } else {
+        executeOneCardDraw(false);
+      }
+    }
+
     $('#draw').onclick = triggerDraw;
     $('#deck').onclick = triggerDraw;
 
+    if (profileModal) {
+      $('#profile-close').onclick = () => profileModal.close();
+      $('#profile-draw-btn').onclick = () => executeOneCardDraw(true);
+      $('#profile-skip-btn').onclick = () => executeOneCardDraw(false);
+      $('#profile-privacy-link').onclick = () => $('#modal-privacy').showModal();
+      profileModal.onclick = e => {
+        if (e.target === profileModal) {
+          const r = e.target.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+            e.target.close();
+          }
+        }
+      };
+    }
+
     // 모달 닫기
-    $('.close').onclick = () => $('#result').close();
+    $('#result .close').onclick = () => $('#result').close();
     $('#result').onclick = e => {
       if (e.target === $('#result')) {
         const r = e.target.getBoundingClientRect();
@@ -1946,10 +2170,10 @@
       btnPayThree.onclick = () => {
         try {
           const q = $('#question').value.trim();
-          const topic = $('#topics .active')?.dataset.topic || '오늘의 운세';
+          const currentTopic = topic || '오늘의 마음';
           
           // 결제 후 결과 화면에서 사용할 수 있도록 브라우저 세션에 저장
-          sessionStorage.setItem('byeolgung_reading_topic', topic);
+          sessionStorage.setItem('byeolgung_reading_topic', currentTopic);
           sessionStorage.setItem('byeolgung_reading_question', q);
 
           const tossPayments = TossPayments(TOSS_CLIENT_KEY);
