@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별궁시아 아로마타로 · ReBiz Preview (오즈 스타일 접목)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #120718;
+      --bg-app: #1c0b26;
+      --bg-card: rgba(40, 18, 54, 0.88);
+      --bg-card-soft: rgba(54, 26, 72, 0.72);
+      --gold: #f0d39c;
+      --gold-strong: #dfb56b;
+      --rose: #e89bb8;
+      --text: #f8f1f8;
+      --muted: #c8b2cb;
+      --line: rgba(240, 211, 156, 0.18);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --font-serif: "Noto Serif KR", serif;
+      --font-sans: "Noto Sans KR", sans-serif;
+      --font-display: "Cinzel Decorative", serif;
+      --nav-h: 66px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 10%, #2d1240 0%, #120718 55%, #09030d 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* 데스크톱에서는 모바일 앱 프레임으로 몰입감 제공 */
+    /* 배경 포스터 일러스트는 은은하게 깔고, 진한 밤하늘 오버레이로 글자 가독성 100% 확보 */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(19, 7, 29, 0.86) 0%, rgba(16, 6, 25, 0.90) 45%, rgba(12, 4, 20, 0.94) 100%),
+        var(--bg-app) url('/assets/background.webp') repeat center top / 340px auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.78);
+      border-left: 1px solid rgba(240, 211, 156, 0.16);
+      border-right: 1px solid rgba(240, 211, 156, 0.16);
+    }
+
+    /* 프리뷰 배지 */
+    .preview-ribbon {
+      background: linear-gradient(90deg, rgba(240, 211, 156, 0.16), rgba(232, 155, 184, 0.16));
+      border-bottom: 1px solid var(--line);
+      padding: 6px 14px;
+      font-size: 11px;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .preview-ribbon span { opacity: 0.9; }
+
+    /* 상단 앱바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(22, 9, 31, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .brand strong {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand small {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bgm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(240, 211, 156, 0.1);
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .bgm-btn:hover { background: rgba(240, 211, 156, 0.18); border-color: var(--gold); }
+    .bgm-btn.playing {
+      background: linear-gradient(135deg, rgba(240, 211, 156, 0.24), rgba(232, 155, 184, 0.2));
+      border-color: var(--gold);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .bgm-btn.playing .eq-bars i:nth-child(1) { animation: eq 0.7s ease-in-out infinite alternate; }
+    .bgm-btn.playing .eq-bars i:nth-child(2) { animation: eq 0.5s ease-in-out 0.15s infinite alternate; }
+    .bgm-btn.playing .eq-bars i:nth-child(3) { animation: eq 0.85s ease-in-out 0.3s infinite alternate; }
+    @keyframes eq { from { height: 3px; } to { height: 11px; } }
+
+    .icon-pill {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .icon-pill:hover { color: var(--gold); border-color: var(--line); }
+
+    /* 메인 콘텐츠 */
+    main {
+      flex: 1;
+      padding-bottom: calc(var(--nav-h) + 26px);
+    }
+
+    .screen { display: none; animation: fadeIn 0.25s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* [HOME] 히어로 슬라이드 배너 (오즈의 타로 상단 배너 구조) */
+    .hero-carousel {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+    }
+    .hero-slides {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-slide {
+      min-width: 100%;
+      padding: 34px 22px 30px;
+      min-height: 248px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .hero-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-slide.slide-love::before {
+      background: radial-gradient(circle at 75% 25%, rgba(232, 114, 152, 0.62), rgba(75, 22, 68, 0.92) 60%, #1c0b26 100%);
+    }
+    .hero-slide.slide-daily::before {
+      background: radial-gradient(circle at 78% 22%, rgba(240, 211, 156, 0.45), rgba(45, 22, 74, 0.92) 58%, #1c0b26 100%);
+    }
+    .hero-slide.slide-deep::before {
+      background: radial-gradient(circle at 75% 28%, rgba(145, 110, 215, 0.55), rgba(32, 14, 54, 0.94) 60%, #1c0b26 100%);
+    }
+    .hero-art-float {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 96px;
+      height: 148px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(240, 211, 156, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      transform: rotate(7deg);
+      opacity: 0.92;
+      z-index: 1;
+    }
+    .hero-badge-pct {
+      position: absolute;
+      right: 84px;
+      top: 28px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b8b, #d93b6b);
+      color: #fff;
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(217, 59, 107, 0.55);
+      z-index: 2;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 72%;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      background: rgba(18, 7, 24, 0.55);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-copy h1 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.38;
+      color: #fff;
+      margin-bottom: 8px;
+      word-break: keep-all;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .hero-copy p {
+      font-size: 12.5px;
+      color: #eadceb;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      z-index: 3;
+    }
+    .carousel-dots button {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .carousel-dots button.active {
+      width: 20px;
+      background: var(--gold);
+    }
+
+    /* 공통 섹션 헤더 (오즈의 타로 섹션 타이틀 구조) */
+    .sec {
+      padding: 20px 18px 6px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sec-title h2 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+    }
+    .sec-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
+    }
+    .more-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .more-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* [SECTION 1] Daily Soul Card 배너 (오즈 초승달 소울카드 오마주) */
+    .soul-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(64, 30, 88, 0.92), rgba(33, 14, 48, 0.96));
+      border: 1px solid rgba(240, 211, 156, 0.32);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .soul-banner:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .soul-moon {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff3c7, #f0c264 55%, #b57b28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(240, 211, 156, 0.42);
+      overflow: hidden;
+    }
+    .soul-moon img { width: 100%; height: 100%; object-fit: cover; }
+    .soul-info strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .soul-info p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    /* [SECTION 2] 테마 타로 그리드 */
+    .tarot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    .tarot-tile {
+      position: relative;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+    }
+    .tarot-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(52, 24, 70, 0.94);
+    }
+    .tarot-tile.premium {
+      background: linear-gradient(145deg, rgba(72, 34, 82, 0.92), rgba(34, 14, 46, 0.96));
+      border-color: rgba(240, 211, 156, 0.35);
+    }
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .tile-icon { font-size: 24px; line-height: 1; }
+    .tile-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(240, 211, 156, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(240, 211, 156, 0.25);
+    }
+    .tile-badge.paid {
+      background: linear-gradient(135deg, #e7c589, #cfa25a);
+      color: #1c0b26;
+      font-weight: 700;
+      border: none;
+    }
+    .tarot-tile h3 {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .tarot-tile p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* [SECTION 3] 고요의 향원 (오즈 고요의 화원 -> 별궁시아 아로마 힐링) */
+    .garden-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(35, 22, 54, 0.92), rgba(24, 12, 36, 0.96));
+      border: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .garden-card img {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .garden-copy h3 {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .garden-copy p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .mini-cta {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e7c589, #cfa25a);
+      color: #1c0b26;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* 부채꼴 카드 뽑기 스테이지 (고대비 글래스 패널로 가독성 극대화) */
+    .stage-box {
+      margin: 14px 14px 18px;
+      padding: 22px 16px 20px;
+      border-radius: 18px;
+      background: rgba(18, 7, 28, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(240, 211, 156, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .stage-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .stage-desc {
+      font-size: 13px;
+      color: #e6d6e9;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .stage-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .stage-inputs input, .stage-inputs select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(11, 4, 18, 0.92);
+      border: 1px solid rgba(240, 211, 156, 0.34);
+      color: #ffffff;
+      font-size: 13.5px;
+      outline: none;
+      color-scheme: dark;
+    }
+    .stage-inputs input::placeholder { color: #b79fbb; }
+    .stage-inputs input:focus, .stage-inputs select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(240, 211, 156, 0.18);
+    }
+
+    .fan-instruction {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(240, 211, 156, 0.14);
+      border: 1px solid rgba(240, 211, 156, 0.35);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fae3b4;
+      margin-bottom: 12px;
+      min-height: 28px;
+    }
+
+    .fan-deck {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 195px;
+      position: relative;
+      margin: 6px 0 18px;
+      perspective: 900px;
+    }
+    .fan-card {
+      position: absolute;
+      width: 92px;
+      height: 146px;
+      border-radius: 10px;
+      border: 1px solid rgba(240, 211, 156, 0.45);
+      background: #231032 url('/assets/back.webp') center/cover no-repeat;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, border-color 0.25s;
+      transform-origin: center 260px;
+    }
+    .fan-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(240, 211, 156, 0.35);
+      z-index: 20 !important;
+    }
+    .fan-card.picked {
+      border-color: #fff;
+      box-shadow: 0 0 28px rgba(240, 211, 156, 0.75);
+      transform: translateY(-34px) scale(1.08) !important;
+      z-index: 25 !important;
+    }
+
+    .picked-slots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .slot {
+      width: 82px;
+      height: 122px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(240, 211, 156, 0.55);
+      background: rgba(12, 4, 20, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f3dfb8;
+      overflow: hidden;
+      position: relative;
+    }
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: #231032 url('/assets/back.webp') center/cover no-repeat;
+    }
+    .slot.filled span {
+      background: rgba(14, 5, 22, 0.9);
+      color: var(--gold);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+    }
+
+    /* 공통 버튼 */
+    .btn-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #f1d399, #cfa052);
+      color: #1a0924;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .btn-gold:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-gold:hover:not(:disabled) { opacity: 0.94; }
+    .btn-gold:active:not(:disabled) { transform: scale(0.99); }
+    .btn-outline {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: 1px solid rgba(240, 211, 156, 0.42);
+      background: rgba(18, 7, 28, 0.88);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(34, 14, 50, 0.95); }
+
+    /* 음악 트랙 선택 바 */
+    .bgm-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 14px;
+      background: rgba(14, 5, 22, 0.92);
+      border-bottom: 1px solid var(--line-soft);
+      scrollbar-width: none;
+    }
+    .bgm-bar::-webkit-scrollbar { display: none; }
+    .bgm-chip {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 211, 156, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d7c3db;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .bgm-chip.active {
+      background: linear-gradient(135deg, rgba(240, 211, 156, 0.28), rgba(232, 155, 184, 0.22));
+      border-color: var(--gold);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* 결과 카드 / 3D 플립 */
+    .result-card-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+    .flip-card {
+      width: 148px;
+      perspective: 1000px;
+    }
+    .flip-card.sm { width: 128px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2/3.1;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 211, 156, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+    .flip-back { background: #231032 url('/assets/back.webp') center/cover no-repeat; }
+    .flip-front { transform: rotateY(180deg); background: #1a0b24; }
+    .flip-front img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pct-meter {
+      background: rgba(24, 10, 34, 0.72);
+      border: 1px solid rgba(232, 155, 184, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 12px 0 16px;
+      text-align: center;
+    }
+    .pct-num {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.1;
+    }
+    .pct-bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+    .pct-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e89bb8, #f0d39c);
+      width: 0;
+      transition: width 1s ease;
+    }
+
+    .reading-box {
+      background: rgba(24, 10, 34, 0.72);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .reading-box h3 {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+    .reading-box p {
+      font-size: 13px;
+      color: #ede0ee;
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* 마음 기록 / 향원 */
+    .entry-item {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .entry-item .entry-meta {
+      font-size: 11px;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .entry-item h4 { font-family: var(--font-serif); font-size: 15px; margin-bottom: 4px; }
+    .entry-item p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* 관리자 도감 그리드 */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .admin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 7px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .admin-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 6px; margin-bottom: 5px; }
+    .admin-card strong { display: block; font-size: 11.5px; color: #fff; }
+    .admin-card span { font-size: 10px; color: var(--gold); }
+
+    /* 하단 앱 네비게이션 바 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      height: var(--nav-h);
+      background: rgba(18, 7, 26, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-item span.ico { font-size: 18px; line-height: 1; }
+    .nav-item.active { color: var(--gold); font-weight: 600; }
+
+    /* 다이얼로그 */
+    dialog {
+      margin: auto;
+      width: min(410px, calc(100vw - 24px));
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #210e2e;
+      color: var(--text);
+      border: 1px solid rgba(240, 211, 156, 0.32);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    dialog::backdrop { background: rgba(8, 3, 12, 0.78); backdrop-filter: blur(4px); }
+    .dlg-close {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="preview-ribbon">
+      <span>🧪 ReBiz 로컬 프리뷰 · 별궁시아 × 오즈 스타일</span>
+      <span>라이브 미반영</span>
+    </div>
+
+    <header class="topbar">
+      <div class="brand" id="go-home">
+        <strong>별궁시아</strong>
+        <small>AROMA TAROT STUDIO</small>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="bgm-btn" id="bgm-toggle" title="배경음악 켜기/끄기">
+          <span class="eq-bars"><i></i><i></i><i></i></span>
+          <span id="bgm-label">음악 켜기</span>
+        </button>
+        <button type="button" class="icon-pill" id="btn-admin-open" title="관리자 전용 도감">🔒</button>
+      </div>
+    </header>
+
+    <!-- 4가지 힐링 BGM 원클릭 선택 바 -->
+    <div class="bgm-bar" id="bgm-bar" aria-label="배경음악 트랙 선택">
+      <button type="button" class="bgm-chip active" data-track="0">🔕 끄기</button>
+      <button type="button" class="bgm-chip" data-track="1">🌙 별궁의 오르골</button>
+      <button type="button" class="bgm-chip" data-track="2">🌸 달빛 로즈가든</button>
+      <button type="button" class="bgm-chip" data-track="3">🌿 사이프러스 명상</button>
+      <button type="button" class="bgm-chip" data-track="4">✨ 별빛 로파이</button>
+    </div>
+
+    <main>
+      <!-- [SCREEN 1] 홈 (오즈의 타로 앱 구조 그대로 별궁시아 접목) -->
+      <section class="screen active" id="scr-home">
+        <!-- 상단 감성 슬라이드 배너 -->
+        <div class="hero-carousel">
+          <div class="hero-slides" id="hero-slides">
+            <div class="hero-slide slide-love" data-launch="love">
+              <div class="hero-badge-pct">%</div>
+              <img class="hero-art-float" src="/assets/06.webp" alt="아프로디테 카드">
+              <div class="hero-copy">
+                <span class="hero-tag">SPECIAL AROMA MATCH</span>
+                <h1>그 사람과 나의 인연,<br>과연 몇 퍼센트??</h1>
+                <p>나의 마음속에 있는 그 사람은 과연 나와 몇 프로나 맞을까요?</p>
+              </div>
+            </div>
+            <div class="hero-slide slide-daily" data-launch="daily">
+              <img class="hero-art-float" src="/assets/17.webp" alt="엘피스 카드">
+              <div class="hero-copy">
+                <span class="hero-tag">DAILY AROMA TAROT</span>
+                <h1>오늘의 마음에,<br>신화의 향 한 방울</h1>
+                <p>22장의 신화 아로마 카드가 오늘 나에게 건네는 다정한 위로.</p>
+              </div>
+            </div>
+            <div class="hero-slide slide-deep" data-launch="three">
+              <img class="hero-art-float" src="/assets/10.webp" alt="모이라이 카드">
+              <div class="hero-copy">
+                <span class="hero-tag">DEEP READING · 9,900원</span>
+                <h1>현재 · 장애물 · 조언<br>세 장 심층 아로마 리딩</h1>
+                <p>한 가지 깊은 고민을 세 장의 카드와 처방 아로마로 풀어드려요.</p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-dots" id="hero-dots">
+            <button type="button" class="active" data-idx="0" aria-label="배너 1"></button>
+            <button type="button" data-idx="1" aria-label="배너 2"></button>
+            <button type="button" data-idx="2" aria-label="배너 3"></button>
+          </div>
+        </div>
+
+        <!-- Section 1: Daily Soul Card -->
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>🌙</span>
+              <h2>SIA Daily Soul Card</h2>
+            </div>
+          </div>
+          <div class="soul-banner" id="home-soul-banner">
+            <div class="soul-moon" id="home-soul-thumb">🌙</div>
+            <div class="soul-info">
+              <strong id="home-soul-title">별궁 아로마 소울카드</strong>
+              <p id="home-soul-desc">생년월일로 찾는 나만의 평생 신화 카드! 소울카드와 함께 오늘의 하루와 어울리는 향을 열어보세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Daily Tarot -->
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>✨</span>
+              <h2>SIA Daily Tarot</h2>
+            </div>
+            <button type="button" class="more-btn" id="btn-see-all">모아보기</button>
+          </div>
+          <p class="sec-sub">나의 하루와 마음, 인연을 알아볼 수 있는 아로마 타로 메뉴를 준비했어요.</p>
+
+          <div class="tarot-grid">
+            <button type="button" class="tarot-tile" data-launch="daily">
+              <div class="tile-top">
+                <span class="tile-icon">🌸</span>
+                <span class="tile-badge">무료 · 1장</span>
+              </div>
+              <div>
+                <h3>오늘의 아로마타로</h3>
+                <p>이름·생일·거주지 맞춤 오늘의 메시지와 향</p>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-tile" data-launch="love">
+              <div class="tile-top">
+                <span class="tile-icon">💘</span>
+                <span class="tile-badge">무료 · 2장</span>
+              </div>
+              <div>
+                <h3>인연 궁합 퍼센트</h3>
+                <p>그 사람과 나의 인연 지수(%)와 아로마 케미</p>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-tile" data-launch="mind">
+              <div class="tile-top">
+                <span class="tile-icon">🔮</span>
+                <span class="tile-badge">무료 · 1장</span>
+              </div>
+              <div>
+                <h3>상대방 속마음 투시</h3>
+                <p>말하지 못한 상대의 진짜 마음 들여다보기</p>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-tile" data-launch="choice">
+              <div class="tile-top">
+                <span class="tile-icon">⚖️</span>
+                <span class="tile-badge">무료 · 2장</span>
+              </div>
+              <div>
+                <h3>A vs B 선택 타로</h3>
+                <p>망설이는 두 선택지, 어떤 방향이 나을까요?</p>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-tile premium" data-launch="three">
+              <div class="tile-top">
+                <span class="tile-icon">👑</span>
+                <span class="tile-badge paid">9,900원</span>
+              </div>
+              <div>
+                <h3>세 장 심층 리딩</h3>
+                <p>현재 상황 · 장애물 · 조언 + 처방 아로마</p>
+              </div>
+            </button>
+
+            <button type="button" class="tarot-tile" id="tile-master">
+              <div class="tile-top">
+                <span class="tile-icon">💬</span>
+                <span class="tile-badge">1:1 마스터</span>
+              </div>
+              <div>
+                <h3>별궁시아 직접 상담</h3>
+                <p>이애령 대표님 카카오톡 1:1 심층 상담·향 제작</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section 3: 고요의 향원 (오즈 고요의 화원 -> 별궁시아 O2O 향담 연결) -->
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>🌿</span>
+              <h2>고요의 향원 · 향담</h2>
+            </div>
+          </div>
+          <div class="garden-card">
+            <img src="/assets/hyangdam-collection.webp" alt="향담 복주머니 키링">
+            <div class="garden-copy">
+              <h3>오늘의 향을 복주머니에</h3>
+              <p>카드가 골라준 천연 아로마를 별궁시아 핸드메이드 키링 '향담'으로 일상 가까이 간직해 보세요.</p>
+              <button type="button" class="mini-cta" id="home-to-shop">향담 컬렉션 보기 ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [SCREEN 2] 테마 타로 부채꼴 선택 스테이지 -->
+      <section class="screen" id="scr-tarot">
+        <div class="stage-box">
+          <span class="hero-tag" id="stage-eyebrow">DAILY AROMA TAROT</span>
+          <h2 class="stage-title" id="stage-title">오늘의 아로마타로</h2>
+          <p class="stage-desc" id="stage-desc">잠시 숨을 고르고, 마음이 끌리는 카드를 직접 골라보세요.</p>
+
+          <div class="stage-inputs" id="stage-inputs"></div>
+
+          <div class="fan-instruction" id="fan-instruction">카드를 터치해 1장을 선택해 주세요 ✨</div>
+
+          <div class="fan-deck" id="fan-deck"></div>
+
+          <div class="picked-slots" id="picked-slots"></div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-outline" id="btn-reshuffle" style="flex:1;">다시 섞기 ↻</button>
+            <button type="button" class="btn-gold" id="btn-reveal" style="flex:1.6;" disabled>카드 결과 보기 ✨</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- [SCREEN 3] 소울카드 (생년월일 기반 나만의 평생 카드) -->
+      <section class="screen" id="scr-soul">
+        <div class="stage-box">
+          <span class="hero-tag">SIA DAILY SOUL CARD</span>
+          <h2 class="stage-title">나의 별궁 소울카드</h2>
+          <p class="stage-desc">생년월일 숫자를 모두 더해 22장의 신화 아로마 카드 중<br>당신의 영혼과 가장 닮은 평생 카드를 찾아드려요.</p>
+
+          <div class="stage-inputs">
+            <input type="text" id="soul-name" maxlength="20" placeholder="이름 또는 별명 (선택 · 예: 애령)">
+            <input type="date" id="soul-birth" min="1930-01-01" max="2025-12-31">
+            <button type="button" class="btn-gold" id="btn-calc-soul">내 소울카드 확인하기 🌙</button>
+          </div>
+
+          <div id="soul-result-area"></div>
+        </div>
+      </section>
+
+      <!-- [SCREEN 4] 고요의 향원 (마음 기록장) -->
+      <section class="screen" id="scr-journal">
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>📖</span>
+              <h2>고요의 향원 · 마음 기록</h2>
+            </div>
+          </div>
+          <p class="sec-sub">뽑은 카드와 오늘의 마음을 차곡차곡 모아두는 나만의 공간이에요. (브라우저에 안전하게 저장)</p>
+          <div id="journal-list"></div>
+        </div>
+      </section>
+
+      <!-- [SCREEN 5] 향담 샵 (O2O 실물 굿즈 연결) -->
+      <section class="screen" id="scr-shop">
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>🛍️</span>
+              <h2>별궁시아 향담 컬렉션</h2>
+            </div>
+          </div>
+          <img src="/assets/hyangdam-collection.webp" alt="향담 컬렉션" style="width:100%; border-radius:14px; border:1px solid var(--line); margin-bottom:14px;">
+          <div class="reading-box">
+            <h3>향을 담는 핸드메이드 복주머니 키링</h3>
+            <p>타로에서 만난 신화의 이야기와 나를 지켜주는 천연 아로마 오일을 일상 가까이 간직하세요. 가방·차키에 달아 언제든 향으로 마음을 환기할 수 있어요.</p>
+          </div>
+          <div id="shop-last-card" class="reading-box" style="border-color: rgba(240,211,156,0.3);">
+            <h3>최근 뽑은 나의 향</h3>
+            <p>카드를 뽑으면 추천 아로마가 이곳에 자동으로 표시됩니다.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+            <a class="btn-gold" style="text-align:center; text-decoration:none;" href="https://m.smartstore.naver.com/sia13" target="_blank" rel="noopener">네이버 스마트스토어에서 구매하기 ↗</a>
+            <a class="btn-outline" href="https://pf.kakao.com/_pQxgMX" target="_blank" rel="noopener">카카오톡으로 원하는 향 맞춤 제작 문의 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- [SCREEN 6] 관리자 전용 카드 도감 (고객 비노출) -->
+      <section class="screen" id="scr-admin">
+        <div class="sec">
+          <div class="sec-head">
+            <div class="sec-title">
+              <span>🔒</span>
+              <h2>관리자 전용 · 22종 카드 도감</h2>
+            </div>
+            <button type="button" class="more-btn" id="btn-admin-logout">잠그기</button>
+          </div>
+          <p class="sec-sub">이 화면은 관리자 인증(0422 / 7777)을 거친 대표님·누나 전용 화면입니다.</p>
+          <div class="admin-grid" id="admin-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 하단 앱 네비게이션 바 -->
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button type="button" class="nav-item active" data-screen="scr-home">
+        <span class="ico">🏠</span><span>홈</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="scr-tarot">
+        <span class="ico">🔮</span><span>테마타로</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="scr-soul">
+        <span class="ico">🌙</span><span>소울카드</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="scr-journal">
+        <span class="ico">📖</span><span>향원기록</span>
+      </button>
+      <button type="button" class="nav-item" data-screen="scr-shop">
+        <span class="ico">🛍️</span><span>향담샵</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 결과 모달 -->
+  <dialog id="dlg-result">
+    <button type="button" class="dlg-close" id="dlg-result-close" aria-label="닫기">×</button>
+    <div id="dlg-result-body"></div>
+  </dialog>
+
+  <!-- 세 장 심층 리딩 모달 -->
+  <dialog id="dlg-three">
+    <button type="button" class="dlg-close" id="dlg-three-close" aria-label="닫기">×</button>
+    <span class="hero-tag">PREMIUM DEEP READING</span>
+    <h2 style="font-family:var(--font-serif); font-size:21px; margin-bottom:8px;">세 장 심층 아로마 리딩</h2>
+    <p style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:16px;">
+      현재 상황 · 장애물 · 조언 3장의 카드와 맞춤 처방 아로마로 한 가지 고민을 입체적으로 풀어드립니다.
+    </p>
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:16px;">
+      <span style="font-size:13.5px;">아로마타로 세 장 리딩 · 1회</span>
+      <strong style="font-size:22px; color:var(--gold);">9,900원</strong>
+    </div>
+    <p style="font-size:11.5px; color:var(--muted); margin-bottom:14px;">
+      ※ 현재는 로컬 프리뷰 모드입니다. 실제 결제는 라이브 사이트(<code>별궁시아.com</code>)의 PG 결제 모듈과 동일하게 연결됩니다.
+    </p>
+    <button type="button" class="btn-gold" id="btn-preview-three-demo">프리뷰용 세 장 리딩 체험해보기 ✨</button>
+  </dialog>
+
+  <!-- 관리자 인증 모달 -->
+  <dialog id="dlg-admin">
+    <button type="button" class="dlg-close" id="dlg-admin-close" aria-label="닫기">×</button>
+    <h3 style="font-family:var(--font-serif); color:var(--gold); margin-bottom:8px;">관리자 인증 🔒</h3>
+    <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">카드 도감은 고객에게 비공개이며 관리자만 열람할 수 있습니다.</p>
+    <input type="password" id="admin-pw" placeholder="비밀번호 입력 (0422 또는 7777)" style="width:100%; padding:11px; border-radius:8px; border:1px solid var(--line); background:rgba(0,0,0,0.35); color:#fff; text-align:center; margin-bottom:10px;">
+    <button type="button" class="btn-gold" id="btn-admin-ok">도감 열기</button>
+    <div id="admin-err" style="font-size:12px; color:var(--rose); margin-top:8px; text-align:center;"></div>
+  </dialog>
+
+  <script>
+    // =========================================================================
+    // 1. 별궁시아 원본 22장 아로마타로 데이터 (기존 별궁시아.com 100% 유지)
+    // =========================================================================
+    const CARDS = [
+      { id: 0, name: "헤르메스", title: "바보", key: "시작 · 호기심 · 자유", oil: "와일드 오렌지", scent: "밝고 달콤한 감귤 향", text: "모든 답을 알아야 시작할 수 있는 것은 아닙니다. 오늘 시도할 작은 일 하나를 골라보세요.", wish: "나는 작은 시작을 허락합니다.", image: "/assets/00.webp" },
+      { id: 1, name: "헤파이스토스", title: "마법사", key: "창조 · 기술 · 실행", oil: "시더우드", scent: "담백하고 단단한 나무 향", text: "생각을 손에 잡히는 결과로 옮겨보세요. 이미 가진 도구와 경험이 첫 재료입니다.", wish: "나는 나의 가능성을 만들어갑니다.", image: "/assets/01.webp" },
+      { id: 2, name: "헤카테", title: "여사제", key: "직관 · 고요 · 탐색", oil: "프랑킨센스", scent: "깊고 차분한 수지 향", text: "잠시 소음을 줄이고 내 마음을 들어보세요. 느낌과 확인된 사실을 함께 살펴보세요.", wish: "나는 내 마음을 차분히 듣습니다.", image: "/assets/02.webp" },
+      { id: 3, name: "데메테르", title: "여황제", key: "돌봄 · 풍요 · 성장", oil: "제라늄", scent: "초록빛이 감도는 꽃 향", text: "돌보는 만큼 나를 돌볼 시간도 필요합니다. 꾸준히 키우고 싶은 것을 하나 정해보세요.", wish: "나는 나와 소중한 것을 돌봅니다.", image: "/assets/03.webp" },
+      { id: 4, name: "제우스", title: "황제", key: "책임 · 기준 · 질서", oil: "시더우드", scent: "담백하고 단단한 나무 향", text: "무엇을 책임지고 어디까지 맡을지 정해보세요. 분명한 기준이 선택을 도와줍니다.", wish: "나는 내 선택에 중심을 세웁니다.", image: "/assets/04.webp" },
+      { id: 5, name: "케이론", title: "교황", key: "배움 · 경험 · 안내", oil: "프랑킨센스", scent: "깊고 차분한 수지 향", text: "지나온 경험에서 배울 것을 찾아보세요. 모르는 부분은 도움을 구해도 괜찮습니다.", wish: "나는 경험을 배움으로 바꿉니다.", image: "/assets/05.webp" },
+      { id: 6, name: "아프로디테", title: "연인", key: "사랑 · 가치 · 선택", oil: "일랑일랑", scent: "풍성하고 달콤한 꽃 향", text: "상대의 반응만큼 나의 가치도 살펴보세요. 어떤 관계와 선택이 나를 존중하는지 물어보세요.", wish: "나는 나를 존중하는 사랑을 선택합니다.", image: "/assets/06.webp" },
+      { id: 7, name: "아테나", title: "전차", key: "지혜 · 결단 · 전략", oil: "프랑킨센스", scent: "깊고 차분한 수지 향", text: "서두르기보다 상황과 선택지를 정리해보세요. 오늘 실행할 한 가지를 정하면 길이 선명해집니다.", wish: "나는 지혜롭게 나의 길을 선택합니다.", image: "/assets/07.webp" },
+      { id: 8, name: "헤라클레스", title: "힘", key: "용기 · 인내 · 절제", oil: "시더우드", scent: "담백하고 단단한 나무 향", text: "힘은 참고 버티는 것만을 뜻하지 않습니다. 나의 속도를 지키며 할 수 있는 만큼 나아가세요.", wish: "나는 부드러운 용기로 나아갑니다.", image: "/assets/08.webp" },
+      { id: 9, name: "헤스티아", title: "은둔자", key: "내면 · 휴식 · 중심", oil: "샌달우드", scent: "부드럽고 묵직한 나무 향", text: "밖의 기대에서 잠시 물러나 나의 중심을 살펴보세요. 편안함을 주는 작은 습관을 마련해보세요.", wish: "나는 나에게 돌아올 자리를 만듭니다.", image: "/assets/09.webp" },
+      { id: 10, name: "모이라이", title: "운명의 수레바퀴", key: "변화 · 흐름 · 기회", oil: "사이프레스", scent: "맑고 곧은 숲의 향", text: "바꿀 수 있는 것과 없는 것을 구분해보세요. 변화 속에서 내가 할 수 있는 선택을 찾아보세요.", wish: "나는 변화 속에서 나의 몫을 선택합니다.", image: "/assets/10.webp" },
+      { id: 11, name: "테미스", title: "정의", key: "균형 · 사실 · 공정", oil: "프랑킨센스", scent: "깊고 차분한 수지 향", text: "사실과 감정을 나누어 적어보세요. 나와 상대에게 적용할 기준이 공정한지 살펴보세요.", wish: "나는 균형 있는 선택을 연습합니다.", image: "/assets/11.webp" },
+      { id: 12, name: "프로메테우스", title: "매달린 사람", key: "관점 · 기다림 · 의미", oil: "샌달우드", scent: "부드럽고 묵직한 나무 향", text: "지금의 멈춤을 다른 관점에서 바라보세요. 계속 지킬 가치와 내려놓을 부담을 구분해보세요.", wish: "나는 다른 시선으로 길을 찾습니다.", image: "/assets/12.webp" },
+      { id: 13, name: "페르세포네", title: "죽음", key: "마무리 · 전환 · 재생", oil: "사이프레스", scent: "맑고 곧은 숲의 향", text: "끝나는 것과 새롭게 시작할 것을 적어보세요. 다음 단계에 가져갈 것만 남겨도 괜찮습니다.", wish: "나는 마무리와 새 시작을 받아들입니다.", image: "/assets/13.webp" },
+      { id: 14, name: "이리스", title: "절제", key: "조화 · 연결 · 조율", oil: "제라늄", scent: "초록빛이 감도는 꽃 향", text: "한쪽에 치우친 시간과 마음을 조율해보세요. 서로 다른 필요를 연결할 작은 방법을 찾아보세요.", wish: "나는 나에게 맞는 균형을 만듭니다.", image: "/assets/14.webp" },
+      { id: 15, name: "디오니소스", title: "악마", key: "욕망 · 몰입 · 경계", oil: "일랑일랑", scent: "풍성하고 달콤한 꽃 향", text: "즐거움을 주는 것이 언제 부담이 되는지 살펴보세요. 나를 지킬 경계를 직접 정해보세요.", wish: "나는 즐거움과 경계를 함께 지킵니다.", image: "/assets/15.webp" },
+      { id: 16, name: "포세이돈", title: "탑", key: "흔들림 · 직면 · 재구성", oil: "사이프레스", scent: "맑고 곧은 숲의 향", text: "계획이 흔들렸다면 현실을 다시 확인해보세요. 가장 필요한 기초부터 하나씩 세워보세요.", wish: "나는 흔들림 속에서도 다시 세웁니다.", image: "/assets/16.webp" },
+      { id: 17, name: "엘피스", title: "별", key: "희망 · 회복 · 가능성", oil: "로즈우드", scent: "은은한 꽃 기운의 나무 향", text: "결과를 서두르기보다 가능한 다음 걸음을 찾아보세요. 작은 진전도 기록할 가치가 있습니다.", wish: "나는 작은 가능성을 이어갑니다.", image: "/assets/17.webp" },
+      { id: 18, name: "셀레네", title: "달", key: "감정 · 상상 · 불확실", oil: "라벤더", scent: "부드럽고 포근한 허브 꽃 향", text: "불확실할 때는 상상과 사실이 섞이기 쉽습니다. 확인할 것과 잠시 기다릴 것을 나누어보세요.", wish: "나는 감정을 존중하고 사실을 확인합니다.", image: "/assets/18.webp" },
+      { id: 19, name: "아폴론", title: "태양", key: "표현 · 기쁨 · 명료", oil: "클라리세이지", scent: "따뜻하고 부드러운 허브 향", text: "잘된 일과 자신 있게 표현할 것을 찾아보세요. 나의 기쁨을 다른 사람과 나누어도 좋습니다.", wish: "나는 나의 빛을 편안히 표현합니다.", image: "/assets/19.webp" },
+      { id: 20, name: "하데스", title: "심판", key: "성찰 · 정리 · 새결정", oil: "페퍼민트", scent: "시원하고 또렷한 민트 향", text: "지나온 선택을 비난 없이 돌아보세요. 지금의 나에게 맞는 결정을 새롭게 내릴 수 있습니다.", wish: "나는 나를 돌아보고 다시 선택합니다.", image: "/assets/20.webp" },
+      { id: 21, name: "가이아", title: "세계", key: "완성 · 통합 · 연결", oil: "라벤더", scent: "부드럽고 포근한 허브 꽃 향", text: "여기까지 해낸 일을 인정해보세요. 완성한 것을 정리하고 다음 여정의 여백을 남겨보세요.", wish: "나는 나의 여정을 소중히 간직합니다.", image: "/assets/21.webp" }
+    ];
+
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // =========================================================================
+    // 2. Web Audio API 프로급 4트랙 힐링 BGM & 타로 효과음(SFX) 엔진
+    //    - 피드백 딜레이(리버브 잔향) + 따뜻한 베이스 + 4성부 패드 + 중독성 있는 16스텝 멜로디
+    //    - 1: 별궁의 오르골 (몽환 왈츠) / 2: 달빛 로즈가든 (서정 피아노)
+    //      3: 사이프러스 명상 (치유 하프) / 4: 별빛 로파이 (트렌디 몽환 칠아웃)
+    // =========================================================================
+    const SoundEngine = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let reverbIn = null;
+      let timer = null;
+      let trackIdx = 0; // 0: OFF, 1~4: 4가지 BGM 트랙
+      let step = 0;
+
+      // 음계 주파수 헬퍼 (MIDI -> Hz)
+      const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
+
+      const TRACKS = [
+        { name: '음악 켜기', stepMs: 0 },
+        {
+          // 🌙 트랙 1: 별궁의 오르골 (3/4박자 몽환 오르골 왈츠 · F#m - D - A - E 감성 진행)
+          name: '별궁의 오르골',
+          stepMs: 420,
+          barsPerChord: 6,
+          wave: 'triangle',
+          chords: [
+            [54, 61, 64, 69], // F#m7
+            [50, 57, 61, 66], // Dmaj7
+            [45, 52, 57, 64], // Aadd9
+            [52, 59, 64, 68]  // E
+          ],
+          bass: [42, 38, 45, 40],
+          // 귀에 감기는 오르골 왈츠 멜로디 (0은 쉼표)
+          melody: [
+            73, 76, 81, 78, 76, 73,
+            74, 78, 81, 83, 81, 78,
+            76, 81, 85, 83, 81, 76,
+            76, 75, 76, 80, 76, 0
+          ],
+          pulse: false
+        },
+        {
+          // 🌸 트랙 2: 달빛 로즈가든 (감성 피아노 발라드 · Cmaj7 - Am7 - Fmaj7 - G6)
+          name: '달빛 로즈가든',
+          stepMs: 460,
+          barsPerChord: 8,
+          wave: 'sine',
+          chords: [
+            [48, 55, 59, 64], // Cmaj7
+            [45, 52, 57, 60], // Am7
+            [41, 48, 53, 57], // Fmaj7
+            [43, 50, 55, 62]  // G6
+          ],
+          bass: [36, 45, 41, 43],
+          melody: [
+            76, 79, 83, 0, 79, 76, 74, 0,
+            72, 76, 79, 0, 76, 74, 72, 0,
+            77, 76, 74, 72, 74, 76, 79, 0,
+            74, 76, 79, 83, 79, 0, 74, 0
+          ],
+          pulse: false
+        },
+        {
+          // 🌿 트랙 3: 사이프러스 명상 (깊은 치유 하프 & 풍경 · Dm9 - Bbmaj7 - Gm7 - Asus4)
+          name: '사이프러스 명상',
+          stepMs: 560,
+          barsPerChord: 8,
+          wave: 'sine',
+          chords: [
+            [50, 57, 60, 64], // Dm9
+            [46, 53, 57, 62], // Bbmaj7
+            [43, 50, 53, 58], // Gm7
+            [45, 52, 57, 62]  // Asus4
+          ],
+          bass: [38, 34, 43, 45],
+          melody: [
+            74, 0, 81, 0, 77, 76, 74, 0,
+            70, 0, 77, 0, 74, 72, 70, 0,
+            67, 70, 74, 0, 77, 0, 74, 0,
+            76, 0, 74, 72, 69, 0, 0, 0
+          ],
+          pulse: false
+        },
+        {
+          // ✨ 트랙 4: 별빛 로파이 (중독성 강한 몽환 칠아웃 · Em9 - Cmaj9 - Am9 - B7b9)
+          name: '별빛 로파이',
+          stepMs: 360,
+          barsPerChord: 8,
+          wave: 'triangle',
+          chords: [
+            [52, 59, 62, 66], // Em9
+            [48, 55, 59, 62], // Cmaj9
+            [45, 52, 55, 59], // Am9
+            [47, 54, 57, 63]  // B7
+          ],
+          bass: [40, 36, 45, 47],
+          melody: [
+            79, 0, 78, 76, 0, 74, 76, 0,
+            79, 0, 83, 81, 79, 0, 76, 0,
+            72, 76, 79, 0, 78, 76, 74, 0,
+            75, 0, 78, 0, 76, 0, 0, 0
+          ],
+          pulse: true
+        }
+      ];
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          ctx = new AC();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0.28;
+          masterGain.connect(ctx.destination);
+
+          // 몽환적 공간감을 만드는 피드백 딜레이(리버브) 버스
+          const delay = ctx.createDelay(1.0);
+          delay.delayTime.value = 0.34;
+          const fb = ctx.createGain();
+          fb.gain.value = 0.36;
+          const lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.value = 1800;
+
+          reverbIn = ctx.createGain();
+          reverbIn.gain.value = 0.45;
+          reverbIn.connect(delay);
+          delay.connect(lp);
+          lp.connect(fb);
+          fb.connect(delay);
+          lp.connect(masterGain);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+      }
+
+      function playPadChord(midis, durSec) {
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        midis.forEach(m => {
+          const osc = ctx.createOscillator();
+          const filt = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = m2f(m);
+          filt.type = 'lowpass';
+          filt.frequency.value = 680;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.042, now + 0.9);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+          osc.connect(filt).connect(g);
+          g.connect(masterGain);
+          g.connect(reverbIn);
+          osc.start(now);
+          osc.stop(now + durSec + 0.1);
+        });
+      }
+
+      function playBass(midi, durSec) {
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = m2f(midi);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.09, now + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+        osc.connect(g).connect(masterGain);
+        osc.start(now);
+        osc.stop(now + durSec + 0.08);
+      }
+
+      function playMelodyNote(midi, wave = 'triangle', vol = 0.085, dur = 1.7) {
+        if (!ctx || !masterGain || !midi) return;
+        const now = ctx.currentTime;
+        const f = m2f(midi);
+        const osc = ctx.createOscillator();
+        const shimmer = ctx.createOscillator();
+        const filt = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+
+        osc.type = wave;
+        osc.frequency.value = f;
+        shimmer.type = 'sine';
+        shimmer.frequency.value = f * 2;
+        filt.type = 'lowpass';
+        filt.frequency.setValueAtTime(2600, now);
+        filt.frequency.exponentialRampToValueAtTime(750, now + dur);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        const sg = ctx.createGain();
+        sg.gain.value = 0.22;
+
+        osc.connect(filt);
+        shimmer.connect(sg).connect(filt);
+        filt.connect(g);
+        g.connect(masterGain);
+        g.connect(reverbIn);
+
+        osc.start(now);
+        shimmer.start(now);
+        osc.stop(now + dur + 0.05);
+        shimmer.stop(now + dur + 0.05);
+      }
+
+      function playSoftPulse(accent = false) {
+        if (!ctx || !masterGain) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(accent ? 115 : 85, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+        g.gain.setValueAtTime(accent ? 0.12 : 0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(g).connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      }
+
+      function tick() {
+        const t = TRACKS[trackIdx];
+        if (!t || !t.chords) return;
+        if (step % t.barsPerChord === 0) {
+          const ci = Math.floor(step / t.barsPerChord) % t.chords.length;
+          const chordDur = (t.stepMs * (t.barsPerChord + 0.8)) / 1000;
+          playPadChord(t.chords[ci], chordDur);
+          playBass(t.bass[ci], chordDur);
+        }
+        const m = t.melody[step % t.melody.length];
+        if (m) playMelodyNote(m, t.wave, 0.085, (t.stepMs * 3.4) / 1000);
+        if (t.pulse && (step % 4 === 0 || step % 4 === 2)) {
+          playSoftPulse(step % 4 === 0);
+        }
+        step++;
+      }
+
+      function syncUI() {
+        const btn = $('#bgm-toggle');
+        const lbl = $('#bgm-label');
+        if (trackIdx === 0) {
+          btn.classList.remove('playing');
+          lbl.textContent = '음악 켜기';
+        } else {
+          btn.classList.add('playing');
+          lbl.textContent = TRACKS[trackIdx].name;
+        }
+        document.querySelectorAll('#bgm-bar .bgm-chip').forEach(ch => {
+          ch.classList.toggle('active', Number(ch.dataset.track) === trackIdx);
+        });
+      }
+
+      function setTrack(idx) {
+        ensureCtx();
+        if (timer) { clearInterval(timer); timer = null; }
+        trackIdx = idx % TRACKS.length;
+        syncUI();
+        if (trackIdx > 0) {
+          step = 0;
+          tick();
+          timer = setInterval(tick, TRACKS[trackIdx].stepMs);
+        }
+      }
+
+      function cycleTrack() {
+        setTrack(trackIdx === 0 ? 1 : (trackIdx + 1) % TRACKS.length);
+      }
+
+      function sfxPick() {
+        ensureCtx();
+        playMelodyNote(76, 'triangle', 0.11, 0.75);
+        setTimeout(() => playMelodyNote(81, 'triangle', 0.09, 0.9), 75);
+      }
+
+      function sfxFlip() {
+        ensureCtx();
+        [72, 76, 79, 84].forEach((m, i) => {
+          setTimeout(() => playMelodyNote(m, 'triangle', 0.095, 1.4), i * 65);
+        });
+      }
+
+      function sfxShuffle() {
+        ensureCtx();
+        [64, 67, 69].forEach((m, i) => {
+          setTimeout(() => playMelodyNote(m, 'sine', 0.065, 0.4), i * 50);
+        });
+      }
+
+      return { setTrack, cycleTrack, sfxPick, sfxFlip, sfxShuffle };
+    })();
+
+    $('#bgm-toggle').onclick = () => SoundEngine.cycleTrack();
+    document.querySelectorAll('#bgm-bar .bgm-chip').forEach(ch => {
+      ch.onclick = () => SoundEngine.setTrack(Number(ch.dataset.track));
+    });
+
+    // =========================================================================
+    // 3. 화면 네비게이션 & 상단 히어로 자동 슬라이드
+    // =========================================================================
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.screen === id));
+      if (id === 'scr-journal') renderJournal();
+      if (id === 'scr-shop') renderShop();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.onclick = () => showScreen(btn.dataset.screen);
+    });
+    $('#go-home').onclick = () => showScreen('scr-home');
+    $('#home-to-shop').onclick = () => showScreen('scr-shop');
+    $('#home-soul-banner').onclick = () => showScreen('scr-soul');
+    $('#btn-see-all').onclick = () => launchMode('daily');
+    $('#tile-master').onclick = () => window.open('https://pf.kakao.com/_pQxgMX', '_blank', 'noopener');
+
+    // 히어로 슬라이드 제어
+    let heroIdx = 0;
+    function setHero(i) {
+      heroIdx = (i + 3) % 3;
+      $('#hero-slides').style.transform = `translateX(-${heroIdx * 100}%)`;
+      document.querySelectorAll('#hero-dots button').forEach((d, idx) => d.classList.toggle('active', idx === heroIdx));
+    }
+    document.querySelectorAll('#hero-dots button').forEach(d => d.onclick = () => setHero(+d.dataset.idx));
+    setInterval(() => setHero(heroIdx + 1), 4600);
+
+    // =========================================================================
+    // 4. 테마별 타로 스테이지 (부채꼴 카드 선택 + 3D 플립)
+    // =========================================================================
+    const MODES = {
+      daily: {
+        eyebrow: 'DAILY AROMA TAROT · 무료',
+        title: '오늘의 아로마타로',
+        desc: '원하는 항목만 적고 마음이 끌리는 카드 1장을 골라보세요.',
+        need: 1,
+        slotLabels: ['오늘의 카드'],
+        inputsHtml: `
+          <input type="text" id="in-name" maxlength="20" placeholder="이름 또는 별명 (선택 · 예: 애령)">
+          <input type="date" id="in-birth" min="1930-01-01" max="2025-12-31">
+          <select id="in-region">
+            <option value="">거주지 시·도 선택 (선택)</option>
+            <option>서울</option><option>부산</option><option>대구</option><option>인천</option>
+            <option>광주</option><option>대전</option><option>울산</option><option>세종</option>
+            <option>경기</option><option>강원</option><option>충북</option><option>충남</option>
+            <option>전북</option><option>전남</option><option>경북</option><option>경남</option>
+            <option>제주</option><option>해외</option>
+          </select>
+        `
+      },
+      love: {
+        eyebrow: 'SPECIAL LOVE MATCH · 무료',
+        title: '그 사람과 나의 인연, 몇 퍼센트?',
+        desc: '나를 상징하는 카드와 상대를 상징하는 카드 2장을 차례로 골라보세요.',
+        need: 2,
+        slotLabels: ['나의 에너지', '상대의 에너지'],
+        inputsHtml: `
+          <input type="text" id="in-me" maxlength="16" placeholder="나의 이름 또는 별명 (선택)">
+          <input type="text" id="in-partner" maxlength="16" placeholder="그 사람의 이름 또는 이니셜 (선택)">
+        `
+      },
+      mind: {
+        eyebrow: 'INNER MIND READING · 무료',
+        title: '상대방 속마음 투시 타로',
+        desc: '그 사람을 떠올리며 가장 시선이 머무는 카드 1장을 선택해 주세요.',
+        need: 1,
+        slotLabels: ['상대의 속마음'],
+        inputsHtml: `
+          <input type="text" id="in-target" maxlength="20" placeholder="떠올리는 사람 (예: 썸남, 전 연인, 직장 동료)">
+        `
+      },
+      choice: {
+        eyebrow: 'A vs B DECISION · 무료',
+        title: 'A vs B 양자택일 타로',
+        desc: '고민되는 두 선택지를 적고 각각 1장씩, 총 2장의 카드를 뽑아보세요.',
+        need: 2,
+        slotLabels: ['선택 A', '선택 B'],
+        inputsHtml: `
+          <input type="text" id="in-opt-a" maxlength="30" placeholder="선택지 A (예: 먼저 연락한다)">
+          <input type="text" id="in-opt-b" maxlength="30" placeholder="선택지 B (예: 조금 더 기다린다)">
+        `
+      },
+      three_demo: {
+        eyebrow: 'DEEP READING PREVIEW · 3장',
+        title: '세 장 심층 아로마 리딩',
+        desc: '현재 상황 · 장애물 · 조언을 뜻하는 카드 3장을 순서대로 골라보세요.',
+        need: 3,
+        slotLabels: ['현재 상황', '장애물', '조언'],
+        inputsHtml: `
+          <input type="text" id="in-q3" maxlength="80" placeholder="가장 깊이 들여다보고 싶은 고민을 적어보세요.">
+        `
+      }
+    };
+
+    let activeModeKey = 'daily';
+    let deckPool = [];
+    let pickedCards = [];
+    let lastCard = null;
+
+    function shuffleCards() {
+      const arr = [...CARDS];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr.slice(0, 9); // 부채꼴에 9장 예쁘게 배치
+    }
+
+    function launchMode(key) {
+      if (key === 'three') {
+        $('#dlg-three').showModal();
+        return;
+      }
+      activeModeKey = key;
+      const m = MODES[key];
+      $('#stage-eyebrow').textContent = m.eyebrow;
+      $('#stage-title').textContent = m.title;
+      $('#stage-desc').textContent = m.desc;
+      $('#stage-inputs').innerHTML = m.inputsHtml;
+      resetFan();
+      showScreen('scr-tarot');
+    }
+
+    function resetFan() {
+      const m = MODES[activeModeKey];
+      deckPool = shuffleCards();
+      pickedCards = [];
+      SoundEngine.sfxShuffle();
+
+      const deckEl = $('#fan-deck');
+      deckEl.innerHTML = '';
+      const total = deckPool.length;
+      const spread = 44; // 부채꼴 각도
+
+      deckPool.forEach((card, idx) => {
+        const angle = -spread / 2 + (spread / (total - 1)) * idx;
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'fan-card';
+        el.style.transform = `rotate(${angle}deg)`;
+        el.style.zIndex = String(idx + 1);
+        el.setAttribute('aria-label', `타로 카드 ${idx + 1}`);
+        el.onclick = () => {
+          if (el.classList.contains('picked')) return;
+          if (pickedCards.length >= m.need) return;
+          el.classList.add('picked');
+          pickedCards.push(card);
+          SoundEngine.sfxPick();
+          updateSlots();
+        };
+        deckEl.appendChild(el);
+      });
+      updateSlots();
+    }
+
+    function updateSlots() {
+      const m = MODES[activeModeKey];
+      const remain = m.need - pickedCards.length;
+      $('#fan-instruction').textContent = remain > 0
+        ? `마음이 끌리는 카드를 ${remain}장 더 터치해 주세요 ✨`
+        : '카드 선택 완료! 아래 버튼을 눌러 결과를 확인하세요 🌙';
+
+      $('#picked-slots').innerHTML = m.slotLabels.map((lbl, i) => `
+        <div class="slot ${pickedCards[i] ? 'filled' : ''}">
+          <span>${lbl}</span>
+        </div>
+      `).join('');
+
+      $('#btn-reveal').disabled = remain > 0;
+    }
+
+    document.querySelectorAll('[data-launch]').forEach(el => {
+      el.onclick = () => launchMode(el.dataset.launch);
+    });
+    $('#btn-reshuffle').onclick = resetFan;
+    $('#btn-preview-three-demo').onclick = () => {
+      $('#dlg-three').close();
+      launchMode('three_demo');
+    };
+    $('#dlg-three-close').onclick = () => $('#dlg-three').close();
+
+    // =========================================================================
+    // 5. 결과 모달 렌더링 (3D 플립 + 개인화 + 향담 O2O + 일기 저장)
+    // =========================================================================
+    function getBirthMsg(birth) {
+      if (!birth) return '';
+      const y = parseInt(birth.slice(0, 4), 10);
+      if (Number.isNaN(y)) return '';
+      const age = new Date().getFullYear() - y;
+      if (age < 30) return '요즘 새로 배우거나 해보고 싶은 일에도 이 이야기를 떠올려 봐요.';
+      if (age < 40) return '일과 나만의 속도 사이에서 숨을 고를 때 이 이야기를 떠올려 봐요.';
+      if (age < 50) return '지켜야 할 것들 사이에서 내 마음을 챙길 때 이 이야기를 떠올려 봐요.';
+      return '지금까지 쌓아온 나의 경험을 믿고 오늘 하루에 이 이야기를 떠올려 봐요.';
+    }
+
+    $('#btn-reveal').onclick = () => {
+      SoundEngine.sfxFlip();
+      const m = MODES[activeModeKey];
+      lastCard = pickedCards[0];
+      let extraTopHtml = '';
+      let readingHtml = '';
+      let saveCard = pickedCards[0];
+      let saveTitle = m.title;
+
+      if (activeModeKey === 'daily') {
+        const name = ($('#in-name')?.value || '').trim();
+        const birth = $('#in-birth')?.value || '';
+        const region = $('#in-region')?.value || '';
+        const c = pickedCards[0];
+        const bMsg = getBirthMsg(birth);
+        readingHtml = `
+          <div class="reading-box">
+            <h3>오늘의 마음 · ${c.name} (${c.title})</h3>
+            <p>${name ? `<strong style="color:var(--gold)">${esc(name)}님,</strong> ` : ''}${c.text}</p>
+            ${bMsg ? `<p style="margin-top:8px; color:var(--muted);">${esc(bMsg)}</p>` : ''}
+            ${region ? `<p style="margin-top:8px; color:var(--muted);">${esc(region)}에서 보내는 하루 중 이 이야기를 잠깐 떠올려볼 만한 순간이 있나요?</p>` : ''}
+            <p style="margin-top:10px; color:var(--gold);">✦ 나의 기원: ${c.wish}</p>
+          </div>
+        `;
+      } else if (activeModeKey === 'love') {
+        const me = ($('#in-me')?.value || '').trim() || '나';
+        const partner = ($('#in-partner')?.value || '').trim() || '그 사람';
+        const [c1, c2] = pickedCards;
+        // 두 카드 번호 조합 기반 68~98% 인연 지수 산출
+        const pct = 68 + ((c1.id * 7 + c2.id * 11 + 13) % 31);
+        extraTopHtml = `
+          <div class="pct-meter">
+            <div style="font-size:12px; color:var(--muted);">${esc(me)} ♥ ${esc(partner)} 인연 궁합</div>
+            <div class="pct-num">${pct}%</div>
+            <div class="pct-bar-bg"><div class="pct-bar-fill" id="pct-fill"></div></div>
+            <div style="font-size:12px; color:var(--gold);">${c1.oil} × ${c2.oil} 아로마 시너지</div>
+          </div>
+        `;
+        readingHtml = `
+          <div class="reading-box">
+            <h3>${esc(me)}님의 카드 · ${c1.name}</h3>
+            <p>${c1.text}</p>
+          </div>
+          <div class="reading-box">
+            <h3>${esc(partner)}님의 카드 · ${c2.name}</h3>
+            <p>${c2.text}</p>
+          </div>
+          <div class="reading-box">
+            <h3>두 사람을 이어주는 아로마 조언</h3>
+            <p><strong>${c1.oil}</strong>의 기운과 <strong>${c2.oil}</strong>의 기운이 만나 서로에게 새로운 균형을 선물합니다. 조급히 답을 묻기보다 따뜻한 대화 한 마디로 거리를 좁혀보세요.</p>
+          </div>
+        `;
+        setTimeout(() => { const bar = $('#pct-fill'); if (bar) bar.style.width = pct + '%'; }, 120);
+      } else if (activeModeKey === 'mind') {
+        const target = ($('#in-target')?.value || '').trim() || '그 사람';
+        const c = pickedCards[0];
+        readingHtml = `
+          <div class="reading-box">
+            <h3>${esc(target)}의 속마음 · ${c.name}</h3>
+            <p>지금 ${esc(target)}의 마음속 키워드는 <strong>${c.key}</strong>입니다. ${c.text}</p>
+            <p style="margin-top:8px; color:var(--gold);">✦ 추천 대응 아로마: ${c.oil} (${c.scent})</p>
+          </div>
+        `;
+      } else if (activeModeKey === 'choice') {
+        const a = ($('#in-opt-a')?.value || '').trim() || '선택지 A';
+        const b = ($('#in-opt-b')?.value || '').trim() || '선택지 B';
+        const [c1, c2] = pickedCards;
+        readingHtml = `
+          <div class="reading-box">
+            <h3>[A] ${esc(a)} · ${c1.name}</h3>
+            <p>${c1.text}</p>
+          </div>
+          <div class="reading-box">
+            <h3>[B] ${esc(b)} · ${c2.name}</h3>
+            <p>${c2.text}</p>
+          </div>
+        `;
+      } else {
+        const [c1, c2, c3] = pickedCards;
+        const labels = ['현재 상황', '내면의 장애물', '조언과 처방'];
+        readingHtml = [c1, c2, c3].map((c, idx) => `
+          <div class="reading-box">
+            <h3>${idx + 1}. ${labels[idx]} · ${c.name} (${c.oil})</h3>
+            <p>${c.text}</p>
+          </div>
+        `).join('');
+      }
+
+      const cardsRowHtml = pickedCards.map((c, idx) => `
+        <div class="flip-card ${pickedCards.length > 1 ? 'sm' : ''}" id="fc-${idx}">
+          <div class="flip-inner">
+            <div class="flip-face flip-back"></div>
+            <div class="flip-face flip-front">
+              <img src="${c.image}" alt="${c.name}">
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:7px;">
+            <strong style="font-size:13px; color:#fff;">${c.name}</strong>
+            <div style="font-size:11px; color:var(--gold);">${c.oil}</div>
+          </div>
+        </div>
+      `).join('');
+
+      $('#dlg-result-body').innerHTML = `
+        <div style="text-align:center;">
+          <span class="hero-tag">${m.title}</span>
+        </div>
+        <div class="result-card-row">${cardsRowHtml}</div>
+        ${extraTopHtml}
+        ${readingHtml}
+        <div class="reading-box" style="border-color:rgba(240,211,156,0.32);">
+          <h3>🌿 오늘의 처방 아로마 · ${saveCard.oil}</h3>
+          <p>${saveCard.scent}. 오늘 만난 ${saveCard.oil}의 이야기를 핸드메이드 복주머니 키링 <strong>향담</strong>에 담아보세요.</p>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <a class="btn-gold" style="text-align:center; text-decoration:none; font-size:12.5px; padding:10px;" href="https://m.smartstore.naver.com/sia13" target="_blank" rel="noopener">향담 구매 ↗</a>
+            <a class="btn-outline" style="font-size:12.5px; padding:10px;" href="https://pf.kakao.com/_pQxgMX" target="_blank" rel="noopener">${saveCard.oil} 문의 ↗</a>
+          </div>
+        </div>
+        <textarea id="res-note" rows="2" placeholder="지금 떠오른 마음을 한 줄 남겨보세요." style="width:100%; padding:10px; border-radius:10px; border:1px solid var(--line); background:rgba(0,0,0,0.35); color:#fff; font-size:13px; margin-bottom:10px;"></textarea>
+        <button type="button" class="btn-gold" id="btn-save-journal">고요의 향원(마음 기록)에 저장하기 ✨</button>
+        <div id="res-save-msg" style="font-size:12px; color:var(--gold); text-align:center; margin-top:8px;"></div>
+      `;
+
+      $('#dlg-result').showModal();
+      // 순차 3D 카드 플립 연출
+      pickedCards.forEach((_, idx) => {
+        setTimeout(() => {
+          const fc = $(`#fc-${idx}`);
+          if (fc) fc.classList.add('flipped');
+        }, 180 + idx * 240);
+      });
+
+      $('#btn-save-journal').onclick = () => {
+        const list = getJournal();
+        list.unshift({
+          id: Date.now().toString(36),
+          date: new Date().toISOString(),
+          mode: saveTitle,
+          cardId: saveCard.id,
+          note: ($('#res-note').value || '').trim() || '오늘의 아로마 카드를 마음속에 간직했어요.'
+        });
+        localStorage.setItem('sia-rebiz-journal', JSON.stringify(list));
+        $('#res-save-msg').textContent = '마음 기록에 저장되었어요! 🌿';
+        $('#btn-save-journal').disabled = true;
+      };
+    };
+
+    $('#dlg-result-close').onclick = () => $('#dlg-result').close();
+
+    // =========================================================================
+    // 6. 소울카드 계산기 (오즈 Daily Soul Card 구조 -> 별궁시아 22종 신화 매칭)
+    // =========================================================================
+    function calcSoulCard(birthStr) {
+      const digits = birthStr.replace(/\D/g, '');
+      let sum = 0;
+      for (const ch of digits) sum += Number(ch);
+      while (sum > 21) {
+        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return CARDS[sum % 22];
+    }
+
+    function renderSoulResult(name, birthStr) {
+      const c = calcSoulCard(birthStr);
+      lastCard = c;
+      localStorage.setItem('sia-rebiz-soul', JSON.stringify({ name, birth: birthStr, cardId: c.id }));
+      updateHomeSoulBanner();
+      SoundEngine.sfxFlip();
+
+      $('#soul-result-area').innerHTML = `
+        <div class="result-card-row">
+          <div class="flip-card" id="soul-flip">
+            <div class="flip-inner">
+              <div class="flip-face flip-back"></div>
+              <div class="flip-face flip-front"><img src="${c.image}" alt="${c.name}"></div>
+            </div>
+          </div>
+        </div>
+        <div class="reading-box">
+          <h3>🌙 ${name ? esc(name) + '님의 ' : ''}평생 소울카드 · ${c.name} (${c.title})</h3>
+          <p style="color:var(--gold); margin-bottom:6px;">키워드: ${c.key}</p>
+          <p>${c.text}</p>
+          <p style="margin-top:8px;">✦ 나의 평생 아로마: <strong>${c.oil}</strong> (${c.scent})</p>
+          <p style="margin-top:8px; color:var(--muted);">오늘 하루, ${c.oil} 향을 떠올리며 "${c.wish}"라고 가볍게 되뇌어 보세요.</p>
+        </div>
+      `;
+      setTimeout(() => { const sf = $('#soul-flip'); if (sf) sf.classList.add('flipped'); }, 150);
+    }
+
+    $('#btn-calc-soul').onclick = () => {
+      const birth = $('#soul-birth').value;
+      if (!birth) { alert('생년월일을 먼저 선택해 주세요! 🌙'); return; }
+      renderSoulResult($('#soul-name').value.trim(), birth);
+    };
+
+    function updateHomeSoulBanner() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('sia-rebiz-soul') || 'null');
+        if (!saved || !CARDS[saved.cardId]) return;
+        const c = CARDS[saved.cardId];
+        $('#home-soul-thumb').innerHTML = `<img src="${c.image}" alt="${c.name}">`;
+        $('#home-soul-title').textContent = `${saved.name ? saved.name + '님의 ' : ''}소울카드 · ${c.name}`;
+        $('#home-soul-desc').textContent = `오늘의 수호 향: ${c.oil} — 터치해서 소울카드 메시지 다시 보기`;
+      } catch {}
+    }
+    updateHomeSoulBanner();
+
+    // =========================================================================
+    // 7. 고요의 향원 (마음 기록장) & 향담샵
+    // =========================================================================
+    function getJournal() {
+      try { return JSON.parse(localStorage.getItem('sia-rebiz-journal') || '[]'); }
+      catch { return []; }
+    }
+
+    function renderJournal() {
+      const list = getJournal();
+      if (!list.length) {
+        $('#journal-list').innerHTML = `
+          <div class="reading-box" style="text-align:center; padding:28px 16px;">
+            <div style="font-size:32px; margin-bottom:8px;">🌿</div>
+            <p>아직 기록된 마음이 없어요.<br>테마 타로에서 카드를 뽑고 첫 기록을 남겨보세요.</p>
+          </div>
+        `;
+        return;
+      }
+      $('#journal-list').innerHTML = list.map(item => {
+        const c = CARDS[item.cardId] || CARDS[0];
+        return `
+          <article class="entry-item">
+            <div class="entry-meta">
+              <span>${new Date(item.date).toLocaleDateString('ko-KR')} · ${esc(item.mode)}</span>
+              <span>${c.oil}</span>
+            </div>
+            <h4>✧ ${c.name} (${c.title})</h4>
+            <p>${esc(item.note)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderShop() {
+      if (lastCard) {
+        $('#shop-last-card').innerHTML = `
+          <h3>최근 뽑은 나의 향 · ${lastCard.oil}</h3>
+          <p><strong>${lastCard.name}</strong> 카드와 연결된 ${lastCard.scent}입니다. 이 향으로 향담 제작을 문의해 보세요.</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 8. 관리자 전용 22종 카드 도감 (고객 차단 유지)
+    // =========================================================================
+    function renderAdminGrid() {
+      $('#admin-grid').innerHTML = CARDS.map(c => `
+        <div class="admin-card" data-cid="${c.id}">
+          <img src="${c.image}" alt="${c.name}" loading="lazy">
+          <strong>${String(c.id).padStart(2, '0')}. ${c.name}</strong>
+          <span>${c.oil}</span>
+        </div>
+      `).join('');
+    }
+
+    $('#btn-admin-open').onclick = () => {
+      if (sessionStorage.getItem('sia_rebiz_admin') === '1') {
+        renderAdminGrid();
+        showScreen('scr-admin');
+      } else {
+        $('#admin-pw').value = '';
+        $('#admin-err').textContent = '';
+        $('#dlg-admin').showModal();
+      }
+    };
+    $('#dlg-admin-close').onclick = () => $('#dlg-admin').close();
+    $('#btn-admin-ok').onclick = () => {
+      const pw = $('#admin-pw').value.trim();
+      if (pw === '0422' || pw === '7777') {
+        sessionStorage.setItem('sia_rebiz_admin', '1');
+        $('#dlg-admin').close();
+        renderAdminGrid();
+        showScreen('scr-admin');
+      } else {
+        $('#admin-err').textContent = '비밀번호가 올바르지 않습니다.';
+      }
+    };
+    $('#btn-admin-logout').onclick = () => {
+      sessionStorage.removeItem('sia_rebiz_admin');
+      showScreen('scr-home');
+    };
+  </script>
+</body>
+</html>
