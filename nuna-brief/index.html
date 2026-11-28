@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>별궁시아 콘텐츠 &amp; 웹앱 피드백 브리핑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14081d;
+      --panel: rgba(31, 14, 42, 0.92);
+      --panel-soft: rgba(45, 22, 60, 0.72);
+      --gold: #f0d39c;
+      --rose: #e89bb8;
+      --text: #f8f2f8;
+      --muted: #cdb8d0;
+      --line: rgba(240, 211, 156, 0.22);
+      --font-serif: "Noto Serif KR", serif;
+      --font-sans: "Noto Sans KR", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 20% 0%, #2d1242 0%, #14081d 55%, #0c0412 100%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      background: rgba(240, 211, 156, 0.12);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.38;
+      color: #fff;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .hero p { font-size: 14px; color: var(--muted); word-break: keep-all; }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .q-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: rgba(18, 7, 26, 0.72);
+      color: var(--text);
+      transition: transform 0.18s, border-color 0.2s;
+    }
+    .q-btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .q-btn.highlight {
+      background: linear-gradient(135deg, rgba(240, 211, 156, 0.22), rgba(232, 155, 184, 0.18));
+      border-color: var(--gold);
+    }
+    .q-btn strong { font-size: 14.5px; color: var(--gold); }
+    .q-btn span { font-size: 12px; color: var(--muted); }
+
+    /* 플랫폼 요약 카드 4종 */
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--gold);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sum-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sum-card .tag {
+      font-size: 11px;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .sum-card h3 { font-family: var(--font-serif); font-size: 15.5px; color: #fff; margin-bottom: 6px; }
+    .sum-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+    /* 탭 네비게이션 */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #eccb8f, #c8984c);
+      color: #190924;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .panel { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 20px; }
+    .panel.active { display: block; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .panel-head h2 { font-family: var(--font-serif); font-size: 19px; color: #fff; }
+    .copy-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: rgba(240, 211, 156, 0.14);
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(240, 211, 156, 0.26); }
+
+    .video-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .video-wrap video {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      background: #000;
+    }
+
+    .carousel-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .carousel-strip img {
+      height: 290px;
+      width: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .carousel-strip.wide img { height: 190px; }
+
+    .copy-box {
+      background: rgba(12, 4, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 18px;
+      font-size: 13.5px;
+      color: #f0e4f2;
+      white-space: pre-wrap;
+      line-height: 1.78;
+      word-break: keep-all;
+    }
+
+    .thread-card {
+      background: rgba(16, 6, 26, 0.78);
+      border: 1px solid rgba(240, 211, 156, 0.18);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .thread-card .th-num { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+    .thread-card p { font-size: 13.5px; color: #f1e6f3; white-space: pre-wrap; }
+
+    .feedback-box {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(60, 26, 82, 0.85), rgba(26, 10, 38, 0.94));
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 20px;
+    }
+    .feedback-box h3 { font-family: var(--font-serif); color: var(--gold); font-size: 17px; margin-bottom: 10px; }
+    .feedback-box ul { padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; color: #efe3f1; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 24px 18px; }
+      h1 { font-size: 21px; }
+      .carousel-strip img { height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow">BYEOLGUNG SIA · FEEDBACK BRIEFING HUB</span>
+      <h1>누나 피드백용 · 별궁시아 맞춤형 콘텐츠 &amp; 새 웹앱 프리뷰</h1>
+      <p>
+        하나의 타로 기획(<strong>"그 사람과 나의 인연, 몇 퍼센트?"</strong>)을 <strong>틱톡 · 인스타그램 · 스레드 · 네이버 블로그</strong> 4개 플랫폼 성격에 딱 맞게 따로 제작했습니다. 아래 탭을 눌러 영상, 카드뉴스, 글을 바로 확인해 주세요!
+      </p>
+
+      <div class="quick-links">
+        <a class="q-btn" href="https://별궁시아.com" target="_blank" rel="noopener">
+          <strong>🌐 기존 별궁시아.com 보기 ↗</strong>
+          <span>현재 운영 중인 공식 웹사이트 (그대로 유지 중)</span>
+        </a>
+        <a class="q-btn highlight" href="https://xn--of0bk30a0reouc.com/rebiz-preview/" target="_blank" rel="noopener">
+          <strong>✨ 새 오즈 스타일 웹앱 체험 ↗</strong>
+          <span>4종 힐링 BGM · 부채꼴 카드 · 소울카드 · 인연% 프리뷰</span>
+        </a>
+        <a class="q-btn" href="https://m.smartstore.naver.com/sia13" target="_blank" rel="noopener">
+          <strong>🛍️ 향담 스마트스토어 ↗</strong>
+          <span>콘텐츠 마지막에서 연결되는 실물 키링 판매처</span>
+        </a>
+      </div>
+    </header>
+
+    <h2 class="sec-title">📌 왜 플랫폼마다 다르게 만들었을까요? (핵심 요약)</h2>
+    <div class="summary-grid">
+      <div class="sum-card">
+        <span class="tag">TikTok · 릴스</span>
+        <h3>🎬 9:16 세로 영상 (25초)</h3>
+        <p><strong>특징:</strong> 첫 3초 훅과 몽환 BGM이 생명.<br><strong>맞춤 설계:</strong> 1·2·3번 선택 유도 → 카드 3장 공개 → 마지막 5초 향담 실물 &amp; 별궁시아.com 연결.</p>
+      </div>
+      <div class="sum-card">
+        <span class="tag">Instagram</span>
+        <h3>📸 4:5 카드뉴스 5장</h3>
+        <p><strong>특징:</strong> 넘겨보는 시각미 + 저장·DM 공유가 핵심.<br><strong>맞춤 설계:</strong> 표지 훅 + 아프로디테/포세이돈/엘피스 3장 + 향담 마무리. 첫 60자에 핵심 배치.</p>
+      </div>
+      <div class="sum-card">
+        <span class="tag">Threads</span>
+        <h3>🧵 4연속 구어체 스레드</h3>
+        <p><strong>특징:</strong> 짧고 솔직한 대화체 + 댓글 소통.<br><strong>맞춤 설계:</strong> 1번(질문 훅) → 2·3번(카드별 결과) → 4번(향담 &amp; 링크)으로 자연스럽게 읽히게 분할.</p>
+      </div>
+      <div class="sum-card">
+        <span class="tag">Naver Blog</span>
+        <h3>🟢 검색 SEO 정보 칼럼</h3>
+        <p><strong>특징:</strong> 네이버 검색 유입 + 신뢰도 구축.<br><strong>맞춤 설계:</strong> '아로마타로 인연' 키워드 배치 + 16:9 와이드 이미지 5장 + 1,200자 정성 풀이.</p>
+      </div>
+    </div>
+
+    <h2 class="sec-title">👀 실제 제작된 콘텐츠 바로 확인하기</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="t-video">🎬 틱톡·릴스 영상</button>
+      <button type="button" class="tab-btn" data-tab="t-ig">📸 인스타그램 (5장)</button>
+      <button type="button" class="tab-btn" data-tab="t-th">🧵 스레드 (4연속)</button>
+      <button type="button" class="tab-btn" data-tab="t-nv">🟢 네이버 블로그</button>
+    </div>
+
+    <!-- TAB 1: 영상 -->
+    <section class="panel active" id="t-video">
+      <div class="panel-head">
+        <h2>🎬 틱톡 · 인스타 릴스 홍보영상 (25초 · BGM 포함)</h2>
+        <a class="copy-btn" style="text-decoration:none;" href="/nuna-brief/media/promo_01.mp4" download="별궁시아_홍보영상_01.mp4">영상 파일 다운로드 ↓</a>
+      </div>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata">
+          <source src="/nuna-brief/media/promo_01.mp4" type="video/mp4">
+        </video>
+        <p style="font-size:12.5px; color:var(--muted); text-align:center;">
+          소리를 켜고 재생해 보세요! 저작권 걱정 없는 자체 합성 몽환 오르골 왈츠 BGM이 들어가 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 인스타 -->
+    <section class="panel" id="t-ig">
+      <div class="panel-head">
+        <h2>📸 인스타그램 카드뉴스 5장 &amp; 캡션</h2>
+        <button type="button" class="copy-btn" data-copy="copy-ig">캡션 복사하기</button>
+      </div>
+      <div class="carousel-strip">
+        <img src="/nuna-brief/media/ig/ig-01.png" alt="인스타 슬라이드 1">
+        <img src="/nuna-brief/media/ig/ig-02.png" alt="인스타 슬라이드 2">
+        <img src="/nuna-brief/media/ig/ig-03.png" alt="인스타 슬라이드 3">
+        <img src="/nuna-brief/media/ig/ig-04.png" alt="인스타 슬라이드 4">
+        <img src="/nuna-brief/media/ig/ig-05.png" alt="인스타 슬라이드 5">
+      </div>
+      <div class="copy-box" id="copy-ig">오늘의 인연, 지금 떠오른 그 사람과 몇 퍼센트인지 3초 안에 골라보세요.
+
+이게 거창한 점술이 아니라 내 마음의 본질을 점검하는 시간입니다. 1번, 2번, 3번 중 눈이 먼저 멈춘 번호 하나만 선택하시면 됩니다.
+
+1. 1번 아프로디테는 인연 92%입니다. 서로를 향한 끌림이 깊은 흐름이거든요. 오늘 어울리는 처방 향은 일랑일랑입니다.
+
+2. 2번 포세이돈은 인연 78%입니다. 흔들림 뒤에 기초를 다시 세우면 관계가 더 단단해지죠. 처방 향은 사이프레스입니다.
+
+3. 3번 엘피스는 인연 89%입니다. 작은 연락 하나가 진짜 희망의 시작이 될 수 있습니다. 처방 향은 로즈우드입니다.
+
+내가 고른 번호 1, 2, 3이나 향담을 댓글로 편하게 남겨주세요. 그리고 마음이 흔들릴 때 꺼내 보실 분들은 저장해 두시면 좋습니다.
+
+무료 아로마타로와 핸드메이드 복주머니 키링 향담은 프로필 링크 별궁시아.com에서 만나보실 수 있습니다.
+
+#아로마타로 #연애타로 #별궁시아 #향담 #릴스타로</div>
+    </section>
+
+    <!-- TAB 3: 스레드 -->
+    <section class="panel" id="t-th">
+      <div class="panel-head">
+        <h2>🧵 스레드 4연속 체인 &amp; 이미지 5장</h2>
+        <button type="button" class="copy-btn" data-copy="copy-th">전체 스레드 복사</button>
+      </div>
+      <div class="carousel-strip">
+        <img src="/nuna-brief/media/th/th-01.png" alt="스레드 이미지 1">
+        <img src="/nuna-brief/media/th/th-02.png" alt="스레드 이미지 2">
+        <img src="/nuna-brief/media/th/th-03.png" alt="스레드 이미지 3">
+        <img src="/nuna-brief/media/th/th-04.png" alt="스레드 이미지 4">
+        <img src="/nuna-brief/media/th/th-05.png" alt="스레드 이미지 5">
+      </div>
+      <div id="copy-th">
+        <div class="thread-card">
+          <div class="th-num">THREAD 1 / 4 (첫 줄 훅)</div>
+          <p>오늘의 마음 점검, 지금 떠오르는 그 사람과 몇 퍼센트인지 3초만 골라보세요.
+
+1번, 2번, 3번 중 가장 먼저 눈이 가는 번호 하나면 충분합니다.</p>
+        </div>
+        <div class="thread-card">
+          <div class="th-num">THREAD 2 / 4 (1번 결과)</div>
+          <p>1번 아프로디테를 고르셨다면 인연 92% 흐름입니다. 서로를 향한 울림과 끌림이 깊은 시기거든요. 먼저 따뜻한 말 한마디로 소통을 열어보시면 좋습니다. 오늘의 처방 향은 일랑일랑입니다.</p>
+        </div>
+        <div class="thread-card">
+          <div class="th-num">THREAD 3 / 4 (2·3번 결과)</div>
+          <p>2번 포세이돈은 인연 78% 흐름입니다. 잠시 흔들렸더라도 관계의 본질과 기초를 차분히 점검하면 더 단단해지죠. 처방 향은 사이프레스입니다.
+
+3번 엘피스는 인연 89% 흐름입니다. 작은 연락 하나가 진짜 좋은 연결의 시작이 됩니다. 처방 향은 로즈우드입니다.</p>
+        </div>
+        <div class="thread-card">
+          <div class="th-num">THREAD 4 / 4 (향담 O2O &amp; 링크)</div>
+          <p>그리고 카드가 준 울림을 일상 가까이 두고 싶을 때가 있거든요. 무료 아로마타로와 핸드메이드 복주머니 키링 향담은 별궁시아.com에서 확인하실 수 있습니다. 고르신 번호도 댓글로 편하게 남겨주세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 네이버 블로그 -->
+    <section class="panel" id="t-nv">
+      <div class="panel-head">
+        <h2>🟢 네이버 블로그 SEO 글 &amp; 16:9 이미지 5장</h2>
+        <button type="button" class="copy-btn" data-copy="copy-nv">블로그 본문 복사</button>
+      </div>
+      <div class="carousel-strip wide">
+        <img src="/nuna-brief/media/nv/nv-01.png" alt="블로그 이미지 1">
+        <img src="/nuna-brief/media/nv/nv-02.png" alt="블로그 이미지 2">
+        <img src="/nuna-brief/media/nv/nv-03.png" alt="블로그 이미지 3">
+        <img src="/nuna-brief/media/nv/nv-04.png" alt="블로그 이미지 4">
+        <img src="/nuna-brief/media/nv/nv-05.png" alt="블로그 이미지 5">
+      </div>
+      <div class="copy-box" id="copy-nv">제목: 오늘의 아로마타로 인연 점검, 그 사람과 나에게 맞는 향은?
+
+오늘의 마음 상태를 한 번 점검해 볼까요. 요즘 유독 한 사람이 자꾸 떠오르는데 속마음을 알기 어려워 답답할 때가 있습니다. 제가 준비한 아로마타로 인연 리딩은 복잡한 운세 풀이가 아니라, 3초 안에 끌리는 카드 한 장을 고르며 내 마음의 본질과 연결을 돌아보는 시간입니다.
+
+이게 어렵지 않습니다. 잠시 숨을 고르고 지금 마음속에 있는 사람을 떠올려 보세요. 그리고 1번, 2번, 3번 중 눈이 먼저 멈춘 숫자 하나만 선택하시면 됩니다. 번호를 고르셨다면 아래에서 카드의 메시지와 처방 향을 확인해 보세요.
+
+[1. 1번 아프로디테: 인연 92%, 일랑일랑]
+1번을 고르셨다면 아프로디테 카드입니다. 서로를 향한 끌림과 울림이 깊게 닿아 있는 흐름이거든요. 상대의 반응만 살피기보다 내가 어떤 소통에서 진짜 존중을 느끼는지 함께 점검해 보시면 좋습니다. 아프로디테 카드와 연결된 처방 향은 일랑일랑입니다. 따뜻하고 풍성한 꽃 향을 떠올리며 마음을 비우면, 어색했던 대화도 한결 편안하게 이어지죠.
+
+[2. 2번 포세이돈: 인연 78%, 사이프레스]
+2번을 고르셨다면 포세이돈 카드입니다. 최근 관계에서 작은 오해나 흔들림이 있었을 수 있습니다. 하지만 흔들림은 관계의 기초를 다시 점검할 기회이기도 하거든요. 억지로 결과를 밀어붙이기보다 가장 중요한 진심 하나만 차분히 확인해 보세요. 포세이돈 카드의 처방 향은 사이프레스입니다. 맑고 곧은 숲의 향을 떠올리며 불필요한 생각을 비워내면, 흔들리던 마음의 중심이 다시 단단해집니다.
+
+[3. 3번 엘피스: 인연 89%, 로즈우드]
+3번을 고르셨다면 희망을 뜻하는 엘피스 카드입니다. 당장 큰 답을 얻으려 서두르기보다 오늘 할 수 있는 작은 행동 하나에 집중해 보세요. 짧은 안부 연락이 정말 의외의 연결로 이어질 수 있거든요. 엘피스 카드와 어울리는 처방 향은 로즈우드입니다. 은은한 나무 향처럼 조급함을 내려놓고 나만의 속도로 한 걸음씩 나아가시면 됩니다.
+
+[오늘의 아로마타로 인연, 향담으로 연결하는 법]
+카드를 보고 난 뒤 화면을 닫으면 그날의 다짐과 울림이 금방 흐려지죠. 그래서 별궁시아에서는 오늘 만난 카드의 이야기와 처방 향을 일상 가까이 두실 수 있도록 핸드메이드 아로마 복주머니 키링 향담을 함께 안내합니다. 가방이나 열쇠에 달아두고 마음이 복잡할 때마다 향을 맡으며 오늘의 메시지를 다시 떠올려 보세요. 무료 아로마타로 체험과 더 깊은 세 장 심층 리딩(1회 9,900원)은 별궁시아.com에서 이용해 보실 수 있습니다. 오늘 고르신 번호도 댓글로 남겨주시면 반갑게 소통하겠습니다.
+
+태그: #아로마타로 #인연타로 #연애타로 #별궁시아 #향담 #타로리딩 #오늘의운세 #복주머니키링 #일랑일랑 #사이프레스 #로즈우드</div>
+    </section>
+
+    <section class="feedback-box">
+      <h3>💬 누나(이애령 대표님) 피드백 체크 포인트 3가지</h3>
+      <ul>
+        <li><strong>1. 말투 &amp; 해석 느낌</strong>: 카드 설명과 아로마 향 연결이 별궁시아 브랜드 감성과 잘 맞는지 확인해 주세요.</li>
+        <li><strong>2. 새 웹앱 프리뷰</strong>: 상단 '새 오즈 스타일 웹앱 체험' 링크에서 4가지 배경음악과 부채꼴 카드 뽑기·소울카드·인연% 느낌을 봐주세요.</li>
+        <li><strong>3. 우선 발행 채널</strong>: 틱톡 · 인스타 · 스레드 · 네이버 블로그 중 어디부터 가장 먼저 올릴지 정해주시면 바로 세팅합니다!</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      };
+    });
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.onclick = async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.innerText.trim());
+          const prev = btn.textContent;
+          btn.textContent = '복사 완료! ✅';
+          setTimeout(() => btn.textContent = prev, 1800);
+        } catch {
+          alert('텍스트를 직접 선택해 복사해 주세요.');
+        }
+      };
+    });
+  </script>
+</body>
+</html>
