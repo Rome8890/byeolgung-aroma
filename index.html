@@ -1573,13 +1573,56 @@
       </div>
     </section>
 
-    <!-- [VIEW 2] 카드 도감 뷰 -->
+    <!-- [VIEW 2] 관리자 전용: 열람 증빙(환불 판정) & 22종 카드 도감 -->
     <section class="view" id="cards" hidden>
-      <span class="eyebrow">THE 22 ARCHETYPES</span>
-      <h2 class="section-title">신화와 향의 도감</h2>
-      <p class="muted">카드를 눌러 이야기와 아로마를 만나보세요.</p>
-      <div class="grid" id="card-grid"></div>
-      <p class="notice">별궁시아 원본 카드 이미지 22장과 별궁·달·별 장식 뒷면을 사용했습니다. 메시지와 기원은 아로마 신화 타로 미니설명서에 수록된 내용입니다.</p>
+      <span class="eyebrow">ADMIN CONSOLE · AUDIT &amp; ARCHETYPES</span>
+      <h2 class="section-title">별궁시아 관리자 콘솔</h2>
+      <p class="muted" style="margin-bottom:16px;">유료 리딩 카드 열람 유무(환불정책 제1조 근거) 확인 및 22종 카드 도감을 관리합니다.</p>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+        <button type="button" class="primary" id="admin-tab-audit" style="padding:9px 16px; font-size:13px;">📋 열람 증빙 · 환불 판정</button>
+        <button type="button" class="secondary" id="admin-tab-deck" style="padding:9px 16px; font-size:13px;">🃏 22종 카드 도감</button>
+      </div>
+
+      <!-- [ADMIN SUB-PANEL 1] 카드 열람 증빙 & 환불 판정 대시보드 -->
+      <div id="admin-panel-audit">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:16px;">
+          <div style="background:rgba(33,16,42,0.88); border:1px solid var(--line); border-radius:12px; padding:14px 16px;">
+            <div style="font-size:11.5px; color:var(--muted);">전체 기록 주문</div>
+            <strong id="audit-stat-total" style="font-size:24px; color:#fff;">0건</strong>
+          </div>
+          <div style="background:rgba(33,16,42,0.88); border:1px solid rgba(232,155,184,0.38); border-radius:12px; padding:14px 16px;">
+            <div style="font-size:11.5px; color:#f2b6cc;">✅ 열람 완료 (환불 제한 근거)</div>
+            <strong id="audit-stat-opened" style="font-size:24px; color:#f2b6cc;">0건</strong>
+          </div>
+          <div style="background:rgba(33,16,42,0.88); border:1px solid rgba(240,211,156,0.38); border-radius:12px; padding:14px 16px;">
+            <div style="font-size:11.5px; color:var(--gold);">⏳ 미열람 (전액 환불 가능)</div>
+            <strong id="audit-stat-unopened" style="font-size:24px; color:var(--gold);">0건</strong>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
+          <input type="text" id="audit-search" placeholder="주문번호(orderId) 또는 카드명 검색..." style="flex:1; min-width:200px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:rgba(15,6,22,0.75); color:#fff; font-size:13px;">
+          <select id="audit-filter" style="padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:rgba(15,6,22,0.85); color:#fff; font-size:13px;">
+            <option value="ALL">전체 상태</option>
+            <option value="OPENED">열람 완료 (환불 제한)</option>
+            <option value="PAID_UNOPENED">미열람 (환불 가능)</option>
+          </select>
+          <button type="button" class="secondary" id="btn-audit-csv" style="padding:9px 14px; font-size:12.5px;">📥 증빙 CSV 다운로드</button>
+          <button type="button" class="secondary" id="btn-audit-demo" style="padding:9px 14px; font-size:12.5px;">🧪 열람 테스트 기록</button>
+        </div>
+
+        <div id="audit-table-wrap" style="overflow-x:auto; background:rgba(22,9,30,0.86); border:1px solid var(--line); border-radius:12px; padding:12px;"></div>
+        <p class="notice" style="margin-top:10px;">
+          ※ 전자상거래법 제17조 제2항 제5호 및 <a href="/refund.html" target="_blank" rel="noopener" style="color:var(--gold);">환불정책 제1조</a> 근거: 고객이 결제 완료 화면에서 직접 열람 동의 후 카드를 오픈한 시점이 기록됩니다. 서버(Vercel 로그·텔레그램 알림)와 브라우저 관리자 로그에 동시 저장됩니다.
+        </p>
+      </div>
+
+      <!-- [ADMIN SUB-PANEL 2] 22종 카드 도감 -->
+      <div id="admin-panel-deck" hidden>
+        <div class="grid" id="card-grid"></div>
+        <p class="notice">별궁시아 원본 카드 이미지 22장과 별궁·달·별 장식 뒷면을 사용했습니다. 메시지와 기원은 아로마 신화 타로 미니설명서에 수록된 내용입니다.</p>
+      </div>
     </section>
 
     <!-- [VIEW 3] 마음 기록 뷰 -->
@@ -1866,6 +1909,7 @@
     function showView(id) {
       document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== id);
       document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === id));
+      if (id === 'cards' && typeof renderAuditDashboard === 'function') renderAuditDashboard();
       if (id === 'journal') renderEntries();
       if (id === 'shop') renderShop();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2206,6 +2250,152 @@
       if (navAdminBtn) navAdminBtn.style.display = 'inline-block';
       if (modalAdmin && modalAdmin.open) modalAdmin.close();
       showView('cards');
+      renderAuditDashboard();
+    }
+
+    // [ADMIN AUDIT] 유료 카드 열람 증빙 & 환불 판정 대시보드 로직
+    function getAuditLogs() {
+      try {
+        const raw = localStorage.getItem('sia-reading-audit-log');
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderAuditDashboard() {
+      const wrap = $('#audit-table-wrap');
+      if (!wrap) return;
+      const all = getAuditLogs();
+      const q = ($('#audit-search')?.value || '').trim().toLowerCase();
+      const filter = $('#audit-filter')?.value || 'ALL';
+
+      const openedCnt = all.filter(x => x.event === 'OPENED' && x.consentAgreed).length;
+      const unopenedCnt = all.length - openedCnt;
+      if ($('#audit-stat-total')) $('#audit-stat-total').textContent = `${all.length}건`;
+      if ($('#audit-stat-opened')) $('#audit-stat-opened').textContent = `${openedCnt}건`;
+      if ($('#audit-stat-unopened')) $('#audit-stat-unopened').textContent = `${unopenedCnt}건`;
+
+      const filtered = all.filter(item => {
+        if (filter === 'OPENED' && !(item.event === 'OPENED' && item.consentAgreed)) return false;
+        if (filter === 'PAID_UNOPENED' && (item.event === 'OPENED' && item.consentAgreed)) return false;
+        if (q) {
+          const hay = `${item.orderId || ''} ${(item.openedCards || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<p style="text-align:center; padding:26px 12px; color:var(--muted); font-size:13px;">기록된 유료 열람 증빙 데이터가 없습니다.<br>실제 결제 완료 후 열람 시 자동 기록되며, 우측 '🧪 열람 테스트 기록' 버튼으로 미리 검증해 보실 수 있습니다.</p>`;
+        return;
+      }
+
+      const rows = filtered.map(item => {
+        const isOpened = item.event === 'OPENED' && Boolean(item.consentAgreed);
+        const badge = isOpened
+          ? `<span style="display:inline-block; padding:3px 8px; border-radius:999px; background:rgba(232,155,184,0.18); color:#f6b8d0; border:1px solid rgba(232,155,184,0.45); font-size:11px; font-weight:600;">✅ 열람 완료 · 환불 제한</span>`
+          : `<span style="display:inline-block; padding:3px 8px; border-radius:999px; background:rgba(240,211,156,0.16); color:#f0d39c; border:1px solid rgba(240,211,156,0.45); font-size:11px; font-weight:600;">⏳ 미열람 · 전액 환불 가능</span>`;
+        const paidStr = item.paidAt ? new Date(item.paidAt).toLocaleString('ko-KR') : '-';
+        const openStr = item.openedAt ? new Date(item.openedAt).toLocaleString('ko-KR') : '미열람';
+        const cardsStr = (item.openedCards && item.openedCards.length) ? esc(item.openedCards.join(', ')) : '-';
+        return `
+          <tr style="border-top:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:10px 8px; font-family:monospace; font-size:12px; color:#fff;">${esc(item.orderId)}</td>
+            <td style="padding:10px 8px; font-size:12px; color:var(--gold);">${Number(item.amount || 9900).toLocaleString()}원</td>
+            <td style="padding:10px 8px;">${badge}</td>
+            <td style="padding:10px 8px; font-size:11.5px; color:var(--muted);">${item.consentAgreed ? '동의함' : '미동의'}</td>
+            <td style="padding:10px 8px; font-size:11.5px; color:#e6d6e8;">${esc(openStr)}</td>
+            <td style="padding:10px 8px; font-size:11.5px; color:var(--muted);">${cardsStr}</td>
+            <td style="padding:10px 8px; font-size:11px; color:#9d839c;">${esc(paidStr)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <table style="width:100%; border-collapse:collapse; text-align:left; min-width:680px;">
+          <thead>
+            <tr style="font-size:11.5px; color:var(--gold);">
+              <th style="padding:8px;">주문번호</th>
+              <th style="padding:8px;">금액</th>
+              <th style="padding:8px;">열람 유무 / 환불 판정</th>
+              <th style="padding:8px;">동의</th>
+              <th style="padding:8px;">실제 열람 시각</th>
+              <th style="padding:8px;">공개된 카드 3장</th>
+              <th style="padding:8px;">결제 시각</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    if ($('#admin-tab-audit') && $('#admin-tab-deck')) {
+      $('#admin-tab-audit').onclick = () => {
+        $('#admin-panel-audit').hidden = false;
+        $('#admin-panel-deck').hidden = true;
+        $('#admin-tab-audit').className = 'primary';
+        $('#admin-tab-deck').className = 'secondary';
+        renderAuditDashboard();
+      };
+      $('#admin-tab-deck').onclick = () => {
+        $('#admin-panel-audit').hidden = true;
+        $('#admin-panel-deck').hidden = false;
+        $('#admin-tab-audit').className = 'secondary';
+        $('#admin-tab-deck').className = 'primary';
+      };
+    }
+
+    if ($('#audit-search')) $('#audit-search').oninput = renderAuditDashboard;
+    if ($('#audit-filter')) $('#audit-filter').onchange = renderAuditDashboard;
+
+    if ($('#btn-audit-demo')) {
+      $('#btn-audit-demo').onclick = () => {
+        const list = getAuditLogs();
+        const now = new Date().toISOString();
+        list.unshift({
+          orderId: 'SIA_DEMO_' + Date.now().toString().slice(-6),
+          amount: 9900,
+          event: 'OPENED',
+          consentAgreed: true,
+          paidAt: now,
+          openedAt: now,
+          openedCards: ['아프로디테(일랑일랑)', '포세이돈(사이프레스)', '엘피스(로즈우드)'],
+          refundEligibility: 'NON_REFUNDABLE_CONTENT_OPENED'
+        });
+        localStorage.setItem('sia-reading-audit-log', JSON.stringify(list));
+        renderAuditDashboard();
+      };
+    }
+
+    if ($('#btn-audit-csv')) {
+      $('#btn-audit-csv').onclick = () => {
+        const list = getAuditLogs();
+        if (!list.length) { alert('다운로드할 열람 증빙 데이터가 없습니다.'); return; }
+        const header = ['주문번호', '금액', '열람상태', '환불판정', '열람동의', '결제시각', '실제열람시각', '공개카드', '접속IP'];
+        const csvRows = [header.join(',')];
+        list.forEach(x => {
+          const isOpened = x.event === 'OPENED' && x.consentAgreed;
+          const row = [
+            x.orderId || '',
+            x.amount || 9900,
+            isOpened ? '열람완료' : '미열람',
+            isOpened ? '환불제한(전자상거래법 제17조)' : '전액환불가능',
+            x.consentAgreed ? 'Y' : 'N',
+            x.paidAt || '',
+            x.openedAt || '',
+            `"${(x.openedCards || []).join(' / ')}"`,
+            x.clientIp || ''
+          ];
+          csvRows.push(row.join(','));
+        });
+        const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `byeolgung_reading_audit_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      };
     }
 
     if (sessionStorage.getItem('byeolgung_is_admin') === 'true') {
