@@ -1,0 +1,25 @@
+{
+  "name": "별궁시아 아로마타로",
+  "short_name": "별궁시아",
+  "description": "22장 신화 아로마타로 · 소울카드 · 인연 궁합 · 핸드메이드 향담 복주머니 키링",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14071d",
+  "theme_color": "#1c0b26",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
