@@ -170,6 +170,62 @@
       cursor: pointer;
     }
     .copy-btn:hover { background: rgba(240, 211, 156, 0.26); }
+    .copy-btn.primary {
+      background: linear-gradient(135deg, #f3d7a0, #d8ad66);
+      color: #1c0b29;
+      border-color: transparent;
+      font-weight: 800;
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+    .copy-btn.primary:hover { filter: brightness(1.06); }
+    .copy-btn.mini {
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+    .share-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, rgba(66, 28, 88, 0.88), rgba(26, 10, 38, 0.96));
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .th-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .th-head .th-num { margin-bottom: 0; }
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(240, 211, 156, 0.96);
+      color: #1b0a28;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 9999;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .video-wrap {
       display: flex;
@@ -251,20 +307,47 @@
       </p>
 
       <div class="quick-links">
-        <a class="q-btn" href="https://별궁시아.com" target="_blank" rel="noopener">
-          <strong>🌐 기존 별궁시아.com 보기 ↗</strong>
-          <span>현재 운영 중인 공식 웹사이트 (그대로 유지 중)</span>
+        <a class="q-btn highlight" href="https://별궁시아.com" target="_blank" rel="noopener">
+          <strong>✨ 별궁시아.com (웹·앱 정식 적용) ↗</strong>
+          <span>소울카드 향 추천 · 별빛 로파이 자동재생 · 4메뉴 최적화</span>
         </a>
-        <a class="q-btn highlight" href="https://xn--of0bk30a0reouc.com/rebiz-preview/" target="_blank" rel="noopener">
-          <strong>✨ 새 오즈 스타일 웹앱 체험 ↗</strong>
-          <span>4종 힐링 BGM · 부채꼴 카드 · 소울카드 · 인연% 프리뷰</span>
+        <a class="q-btn" href="https://xn--of0bk30a0reouc.com/refund.html" target="_blank" rel="noopener">
+          <strong>🛡️ 환불정책 · 열람 증빙 페이지 ↗</strong>
+          <span>맞춤 제작 단순 변심 반품 불가 조항 및 고객센터 반영</span>
         </a>
         <a class="q-btn" href="https://m.smartstore.naver.com/sia13" target="_blank" rel="noopener">
           <strong>🛍️ 향담 스마트스토어 ↗</strong>
-          <span>콘텐츠 마지막에서 연결되는 실물 키링 판매처</span>
+          <span>소울카드 결과에서 바로 연결되는 실물 키링 판매처</span>
         </a>
       </div>
     </header>
+
+    <section class="share-card" aria-label="누나 전달용 업데이트 요약 복사">
+      <div class="panel-head" style="margin-bottom:12px;">
+        <h2>💌 누나에게 보낼 업데이트 요약 (원클릭 복사)</h2>
+        <div class="share-actions">
+          <button type="button" class="copy-btn primary" data-copy="copy-nuna-msg">📋 카톡 메시지 복사하기</button>
+          <button type="button" class="copy-btn" data-copy-text="https://별궁시아.com/nuna-brief/">🔗 이 페이지 링크 복사</button>
+        </div>
+      </div>
+      <div class="copy-box" id="copy-nuna-msg">누나! 지난번에 얘기해 준 피드백들 다 반영해서 업데이트 끝냈어 😊
+아래 링크 들어가서 한 번 쭉 보고 의견 줘!
+
+1️⃣ 별궁시아 메인 사이트 (웹/앱 둘 다 적용 완료)
+👉 https://별궁시아.com
+• 새 앱 디자인으로 정식 적용했고, 폰에서 '홈 화면에 추가'하면 앱처럼 바로 열려
+• 소울카드 뽑고 나면 어울리는 향 추천 + 바로 구매/카톡 문의 연결해 뒀어
+• 배경음은 '별빛 로파이' 하나로 깔끔하게 자동 재생되게 맞췄어
+• 안 쓰는 메뉴(속마음 투시, A vs B) 빼고 핵심 4개로 정리했어
+• 유료 카드 열람 여부 기록되는 기능 + 관리자 확인 화면 + 맞춤 제작 단순 변심 환불 불가 조항도 법적 기준 맞춰서 다 넣어뒀어
+
+2️⃣ 홍보영상 &amp; SNS 글 (인스타·쓰레드·블로그)
+👉 https://별궁시아.com/nuna-brief/
+• 홍보글·영상에서 처방 향 내용은 싹 빼고, 사주·소울카드 호기심으로 사이트 눌러보게 바꿨어
+• 영상에 자연스러운 여자 나레이션 넣고, 목소리 잘 들리게 배경음은 은은하게 낮췄어
+
+한 번 들어보고 글이나 영상, 사이트에서 더 고쳤으면 하는 부분 있으면 편하게 말해 줘!</div>
+    </section>
 
     <h2 class="sec-title">📌 왜 플랫폼마다 다르게 만들었을까요? (핵심 요약)</h2>
     <div class="summary-grid">
@@ -358,22 +441,34 @@
       </div>
       <div id="copy-th">
         <div class="thread-card">
-          <div class="th-num">THREAD 1 / 4 (호기심 훅)</div>
-          <p>생년월일만 넣었는데 내 사주와 소울카드가 겹치는 이유, 확인해 보셨나요.
+          <div class="th-head">
+            <div class="th-num">THREAD 1 / 4 (호기심 훅)</div>
+            <button type="button" class="copy-btn mini" data-copy="th-p1">1번 복사</button>
+          </div>
+          <p id="th-p1">생년월일만 넣었는데 내 사주와 소울카드가 겹치는 이유, 확인해 보셨나요.
 
 가만히 있어도 사람이 끌리는 사주에는 분명한 공통점이 있습니다.</p>
         </div>
         <div class="thread-card">
-          <div class="th-num">THREAD 2 / 4 (30초 무료 소울카드)</div>
-          <p>이게 어려운 사주팔자 용어를 몰라도 되는 구조거든요. 생년월일 숫자 하나로 22장 신화 카드 중 내 평생 소울카드가 30초 만에 열립니다.</p>
+          <div class="th-head">
+            <div class="th-num">THREAD 2 / 4 (30초 무료 소울카드)</div>
+            <button type="button" class="copy-btn mini" data-copy="th-p2">2번 복사</button>
+          </div>
+          <p id="th-p2">이게 어려운 사주팔자 용어를 몰라도 되는 구조거든요. 생년월일 숫자 하나로 22장 신화 카드 중 내 평생 소울카드가 30초 만에 열립니다.</p>
         </div>
         <div class="thread-card">
-          <div class="th-num">THREAD 3 / 4 (인연 퍼센트 호기심)</div>
-          <p>그리고 지금 떠오르는 그 사람과의 인연 퍼센트도 회원가입 없이 무료로 점검해 보실 수 있죠. 내 흐름이 올해 어디로 향하는지 본질을 확인하기 딱 좋습니다.</p>
+          <div class="th-head">
+            <div class="th-num">THREAD 3 / 4 (인연 퍼센트 호기심)</div>
+            <button type="button" class="copy-btn mini" data-copy="th-p3">3번 복사</button>
+          </div>
+          <p id="th-p3">그리고 지금 떠오르는 그 사람과의 인연 퍼센트도 회원가입 없이 무료로 점검해 보실 수 있죠. 내 흐름이 올해 어디로 향하는지 본질을 확인하기 딱 좋습니다.</p>
         </div>
         <div class="thread-card">
-          <div class="th-num">THREAD 4 / 4 (앱 버튼 클릭 유도)</div>
-          <p>결과는 직접 눌러보셔야 진짜 울림이 옵니다. 설치 없이 바로 열리는 별궁시아.com 버튼을 눌러 30초 만에 내 평생 소울카드와 인연 퍼센트를 확인해 보세요.</p>
+          <div class="th-head">
+            <div class="th-num">THREAD 4 / 4 (앱 버튼 클릭 유도)</div>
+            <button type="button" class="copy-btn mini" data-copy="th-p4">4번 복사</button>
+          </div>
+          <p id="th-p4">결과는 직접 눌러보셔야 진짜 울림이 옵니다. 설치 없이 바로 열리는 별궁시아.com 버튼을 눌러 30초 만에 내 평생 소울카드와 인연 퍼센트를 확인해 보세요.</p>
         </div>
       </div>
     </section>
@@ -422,6 +517,8 @@
     </section>
   </div>
 
+  <div class="copy-toast" id="copyToast">복사 완료! 카톡·SNS에 바로 붙여넣기 하세요 ✅</div>
+
   <script>
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.onclick = () => {
@@ -431,17 +528,64 @@
         document.getElementById(btn.dataset.tab).classList.add('active');
       };
     });
-    document.querySelectorAll('[data-copy]').forEach(btn => {
-      btn.onclick = async () => {
-        const el = document.getElementById(btn.dataset.copy);
-        if (!el) return;
+
+    const toastEl = document.getElementById('copyToast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
         try {
-          await navigator.clipboard.writeText(el.innerText.trim());
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function getCleanCopyText(el) {
+      if (el.id === 'copy-th') {
+        return Array.from(el.querySelectorAll('p')).map((p, i) => `[${i + 1}/4]\n${p.innerText.trim()}`).join('\n\n');
+      }
+      return el.innerText.trim();
+    }
+
+    document.querySelectorAll('[data-copy], [data-copy-text]').forEach(btn => {
+      btn.onclick = async () => {
+        let text = '';
+        if (btn.dataset.copyText) {
+          text = btn.dataset.copyText;
+        } else {
+          const el = document.getElementById(btn.dataset.copy);
+          if (!el) return;
+          text = getCleanCopyText(el);
+        }
+        const ok = await copyToClipboard(text);
+        if (ok) {
           const prev = btn.textContent;
           btn.textContent = '복사 완료! ✅';
+          showToast('클립보드에 복사되었습니다! 바로 붙여넣기 하세요 ✅');
           setTimeout(() => btn.textContent = prev, 1800);
-        } catch {
-          alert('텍스트를 직접 선택해 복사해 주세요.');
+        } else {
+          alert('텍스트를 길게 눌러 직접 복사해 주세요.');
         }
       };
     });
